@@ -1,0 +1,48 @@
+name: TV RTX discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [tv-rtx]
+    paths: [".github/workflows/tv-rtx-discovery.yml"]
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar el script del paquete
+        run: |
+          mkdir -p /tmp/rep && cd /tmp/rep
+          npm view @00sanoj00/rtxtube version dist-tags time --json > versions.txt 2>&1 || true
+          npm pack @00sanoj00/rtxtube > pack.txt 2>&1 || true
+          tar xzf *.tgz || true
+          ls -laR package > files.txt 2>&1 || true
+          cp package/dist/userScript.js userScript.js || true
+          cp package/package.json pkg.json || true
+          python3 - <<'PY'
+          import re
+          s=open('userScript.js',encoding='utf-8',errors='replace').read()
+          out=['size %d'%len(s)]
+          out.append('== URLs')
+          out+=sorted(set(re.findall(r'https?://[A-Za-z0-9_./:%?&=@#~+-]{4,150}',s)))
+          out.append('== literales RTX / login')
+          lits=set()
+          for m in re.finditer(r'(["\'`])((?:(?!\1)[^\\\n]|\\.){0,200})\1',s):
+              t=m.group(2); l=t.lower()
+              if any(k in l for k in ('rtx','tizentube','cobalt','login','premium','sanoj')): lits.add(t)
+          out+=sorted(lits)[:600]
+          out.append('== h5vcc')
+          out+=sorted(set(re.findall(r'h5vcc\.[A-Za-z_.]+',s)))
+          open('report.txt','w').write('\n'.join(out))
+          PY
+          ls -la
+      - name: Publicar reporte
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git checkout --orphan tv-rtx-logs
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/rep/report.txt /tmp/rep/versions.txt /tmp/rep/files.txt /tmp/rep/pkg.json /tmp/rep/userScript.js . 2>/dev/null || true
+          git add -A
+          git commit -q -m "reporte"
+          git push -f origin tv-rtx-logs
