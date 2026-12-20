@@ -1,0 +1,16 @@
+namespace PanelConfig
+
+    ' Dirección del panel en base64: no queda a la vista en texto claro dentro de la app.
+    const PANEL_B64 = "aHR0cHM6Ly9vdHRtdHkueHl6L290dDE3"
+    ' Clave con la que el panel reconoce esta app (la misma que Tube TV).
+    const APP_KEY = "tubetv"
+    ' Sección del registro de la Roku donde se guarda la sesión.
+    const SECTION = "OTTMTY"
+
+    function PanelBase() as string
+        bytes = CreateObject("roByteArray")
+        bytes.FromBase64String(PANEL_B64)
+        return bytes.ToAsciiString()
+    end function
+
+end namespace

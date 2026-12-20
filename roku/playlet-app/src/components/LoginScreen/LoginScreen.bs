@@ -1,0 +1,142 @@
+import "pkg:/source/PanelSession.bs"
+
+function Init() as void
+    m.fields = m.top.findNode("fields")
+    m.fieldsContent = m.top.findNode("fieldsContent")
+    m.message = m.top.findNode("message")
+    m.user = ""
+    m.pass = ""
+    m.editing = ""
+    m.busy = false
+    m.task = invalid
+
+    m.fieldsContent.createChild("ContentNode")
+    m.fieldsContent.createChild("ContentNode")
+    m.fieldsContent.createChild("ContentNode")
+    RefreshRows()
+
+    ' bs:disable-next-line NO_OBSERVE_STRING_CALLBACK
+    m.fields.observeField("itemSelected", "OnItemSelected")
+end function
+
+' Muestra la pantalla; notice es el motivo por el que se pide volver a entrar (puede ir vacío).
+function Show(notice as string) as void
+    m.top.visible = true
+    m.busy = false
+    m.message.color = "#FF6B6BFF"
+    m.message.text = notice
+    ' bs:disable-next-line NO_SET_FOCUS
+    m.fields.setFocus(true)
+end function
+
+function RefreshRows() as void
+    userText = m.user
+    if userText = ""
+        userText = "toca para escribir"
+    end if
+    passText = String(Len(m.pass), "*")
+    if passText = ""
+        passText = "toca para escribir"
+    end if
+    m.fieldsContent.getChild(0).title = "Usuario: " + userText
+    m.fieldsContent.getChild(1).title = "Contraseña: " + passText
+    m.fieldsContent.getChild(2).title = "Entrar"
+end function
+
+function OnItemSelected() as void
+    if m.busy
+        return
+    end if
+
+    index = m.fields.itemSelected
+    if index = 0
+        ShowKeyboard("Usuario", m.user, false)
+    else if index = 1
+        ShowKeyboard("Contraseña", m.pass, true)
+    else if index = 2
+        StartLogin()
+    end if
+end function
+
+function ShowKeyboard(title as string, value as string, secure as boolean) as void
+    m.editing = title
+    dialog = CreateObject("roSGNode", "StandardKeyboardDialog")
+    dialog.title = title
+    dialog.text = value
+    dialog.buttons = ["Aceptar", "Cancelar"]
+    if secure
+        box = dialog.textEditBox
+        if box <> invalid
+            box.secureMode = true
+        end if
+    end if
+    ' bs:disable-next-line NO_OBSERVE_STRING_CALLBACK
+    dialog.observeField("buttonSelected", "OnKeyboardButton")
+    m.top.getScene().dialog = dialog
+end function
+
+function OnKeyboardButton(event as object) as void
+    dialog = event.getRoSGNode()
+    if dialog.buttonSelected = 0
+        if m.editing = "Usuario"
+            m.user = dialog.text.Trim()
+        else
+            m.pass = dialog.text
+        end if
+        RefreshRows()
+    end if
+    dialog.close = true
+    ' bs:disable-next-line NO_SET_FOCUS
+    m.fields.setFocus(true)
+end function
+
+function StartLogin() as void
+    if m.user = "" or m.pass = ""
+        m.message.color = "#FF6B6BFF"
+        m.message.text = "Escribe tu usuario y contraseña."
+        return
+    end if
+
+    m.busy = true
+    m.message.color = "#AAAAAAFF"
+    m.message.text = "Verificando cuenta..."
+
+    task = CreateObject("roSGNode", "PanelLoginTask")
+    task.mode = "login"
+    task.user = m.user
+    task.pass = m.pass
+    task.deviceId = PanelSession.DeviceId()
+    task.label = PanelSession.DeviceLabel()
+    ' bs:disable-next-line NO_OBSERVE_STRING_CALLBACK
+    task.observeField("result", "OnLoginResult")
+    m.task = task
+    task.control = "RUN"
+end function
+
+function OnLoginResult() as void
+    result = m.task.result
+    m.task = invalid
+    m.busy = false
+
+    status = result.status
+    if status = "SUCCESS"
+        PanelSession.Save(m.user, m.pass, result.host, result.expires, result.trial, result.registered)
+        m.top.loginDone = true
+        return
+    end if
+
+    maxDevices = 0
+    if result.maxDevices <> invalid
+        maxDevices = result.maxDevices
+    end if
+    m.message.color = "#FF6B6BFF"
+    m.message.text = PanelSession.StatusMessage(status, maxDevices)
+end function
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if press and key = "back"
+        m.top.getScene().exitChannel = true
+        return true
+    end if
+    return false
+end function

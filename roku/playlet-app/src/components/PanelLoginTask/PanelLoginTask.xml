@@ -1,0 +1,12 @@
+<component name="PanelLoginTask" extends="Task">
+    <interface>
+        <field id="mode" type="string" />
+        <field id="user" type="string" />
+        <field id="pass" type="string" />
+        <field id="host" type="string" />
+        <field id="deviceId" type="string" />
+        <field id="label" type="string" />
+        <field id="registered" type="boolean" />
+        <field id="result" type="assocarray" />
+    </interface>
+</component>

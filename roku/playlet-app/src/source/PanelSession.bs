@@ -1,0 +1,140 @@
+import "pkg:/source/PanelConfig.bs"
+
+namespace PanelSession
+
+    ' Devuelve la sesión guardada o invalid si no hay ninguna.
+    function Read() as dynamic
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        if not sec.Exists("user") or not sec.Exists("pass")
+            return invalid
+        end if
+        user = sec.Read("user")
+        pass = sec.Read("pass")
+        if user = "" or pass = ""
+            return invalid
+        end if
+        session = {
+            user: user
+            pass: pass
+            host: ""
+            expires: ""
+            trial: false
+            registered: false
+        }
+        if sec.Exists("host")
+            session.host = sec.Read("host")
+        end if
+        if sec.Exists("expires")
+            session.expires = sec.Read("expires")
+        end if
+        if sec.Exists("trial")
+            session.trial = sec.Read("trial") = "1"
+        end if
+        if sec.Exists("registered")
+            session.registered = sec.Read("registered") = "1"
+        end if
+        return session
+    end function
+
+    function Save(user as string, pass as string, host as string, expires as string, trial as boolean, registered as boolean) as void
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        sec.Write("user", user)
+        sec.Write("pass", pass)
+        sec.Write("host", host)
+        sec.Write("expires", expires)
+        sec.Write("trial", BoolToFlag(trial))
+        sec.Write("registered", BoolToFlag(registered))
+        sec.Flush()
+    end function
+
+    ' Actualiza vencimiento y demo de la sesión ya guardada.
+    function UpdateAccount(expires as string, trial as boolean, registered as boolean) as void
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        sec.Write("expires", expires)
+        sec.Write("trial", BoolToFlag(trial))
+        sec.Write("registered", BoolToFlag(registered))
+        sec.Flush()
+    end function
+
+    ' Borra la sesión. El identificador del equipo se conserva.
+    function Clear() as void
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        keys = ["user", "pass", "host", "expires", "trial", "registered"]
+        for each key in keys
+            sec.Delete(key)
+        end for
+        sec.Flush()
+    end function
+
+    ' Pendiente de avisar al panel que este equipo salió de la cuenta (se hace al abrir la app).
+    function TakePendingRelease() as dynamic
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        if not sec.Exists("pending_user") or not sec.Exists("pending_pass")
+            return invalid
+        end if
+        pending = {
+            user: sec.Read("pending_user")
+            pass: sec.Read("pending_pass")
+        }
+        sec.Delete("pending_user")
+        sec.Delete("pending_pass")
+        sec.Flush()
+        if pending.user = "" or pending.pass = ""
+            return invalid
+        end if
+        return pending
+    end function
+
+    ' Identificador de este equipo para el panel (de 8 a 64 letras, números, guion o guion bajo).
+    function DeviceId() as string
+        sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
+        if sec.Exists("device_id")
+            saved = sec.Read("device_id")
+            if Len(saved) >= 8
+                return saved
+            end if
+        end if
+        info = CreateObject("roDeviceInfo")
+        regex = CreateObject("roRegex", "[^a-z0-9_-]", "")
+        id = regex.ReplaceAll(LCase(info.GetChannelClientId()), "")
+        if Len(id) < 8
+            id = regex.ReplaceAll(LCase(info.GetRandomUUID()), "")
+        end if
+        sec.Write("device_id", id)
+        sec.Flush()
+        return id
+    end function
+
+    ' Nombre del equipo que se ve en el panel.
+    function DeviceLabel() as string
+        info = CreateObject("roDeviceInfo")
+        return "Roku " + info.GetModelDisplayName()
+    end function
+
+    ' Texto en español para cada resultado del panel.
+    function StatusMessage(status as string, maxDevices as integer) as string
+        if status = "INVALID"
+            return "Usuario o contraseña incorrectos."
+        else if status = "EXPIRED"
+            return "Tu cuenta venció. Renuévala para entrar."
+        else if status = "NO_CONNECTION"
+            return "No se pudo conectar. Revisa tu internet e inténtalo de nuevo."
+        else if status = "DEVICE_LIMIT"
+            if maxDevices > 0
+                return "Tu cuenta ya tiene sus " + maxDevices.ToStr() + " dispositivos registrados."
+            end if
+            return "Tu cuenta ya tiene sus 4 dispositivos registrados."
+        else if status = "REMOVED"
+            return "Este dispositivo fue quitado de tu cuenta. Vuelve a entrar con tu usuario y contraseña."
+        end if
+        return ""
+    end function
+
+    function BoolToFlag(value as boolean) as string
+        if value
+            return "1"
+        end if
+        return "0"
+    end function
+
+end namespace

@@ -1,0 +1,76 @@
+name: Roku
+
+# Compila OTTMTY-TUBE para Roku (carpeta roku/) y guarda el paquete OTTMTY-TUBE-Roku.zip.
+# En main además lo publica en Lanzamientos con la etiqueta roku-latest (sin tocar el "último" de las apps Android).
+# Para instalarlo: modo desarrollador de la Roku > Upload.
+
+on:
+  push:
+    branches: [main, roku-tube]
+    paths:
+      - "roku/**"
+      - ".github/workflows/roku.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roku-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  roku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: roku
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            roku/package-lock.json
+            roku/playlet-lib/package-lock.json
+            roku/playlet-app/package-lock.json
+            roku/playlet-web/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Compilar la parte web
+        run: npm run build:web
+      - name: Compilar la librería
+        working-directory: roku/playlet-lib
+        run: |
+          node ../tools/rm.js ../build/playlet-lib
+          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc
+          node ../tools/mkdir.js ../playlet-app/src/lib
+          node ../tools/cp.js ../dist/playlet-lib.zip ../playlet-app/src/lib/playlet-lib.zip
+      - name: Compilar la app
+        working-directory: roku/playlet-app
+        run: |
+          node ../tools/rm.js ../build/playlet-app
+          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc
+      - name: Revisar paquete
+        run: |
+          set -euo pipefail
+          cp dist/playlet-app.zip ../OTTMTY-TUBE-Roku.zip
+          unzip -p ../OTTMTY-TUBE-Roku.zip manifest | grep -E "^title=OTTMTY-TUBE$"
+          unzip -l ../OTTMTY-TUBE-Roku.zip | grep -E "lib/playlet-lib.zip|components/LoginScreen|components/PanelLoginTask"
+          ! unzip -p ../OTTMTY-TUBE-Roku.zip manifest | grep -i "^title=Playlet"
+          ls -la ../OTTMTY-TUBE-Roku.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OTTMTY-TUBE-Roku
+          path: OTTMTY-TUBE-Roku.zip
+      - name: Publicar en Lanzamientos
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: roku-latest
+          name: OTTMTY-TUBE Roku
+          files: OTTMTY-TUBE-Roku.zip
+          make_latest: "false"
+          body: "Paquete para Roku (modo desarrollador > Upload). Se actualiza solo con cada cambio en la carpeta roku."

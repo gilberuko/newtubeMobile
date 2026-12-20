@@ -1,0 +1,55 @@
+<component name="LoginScreen" extends="Group">
+    <interface>
+        <field id="loginDone" type="boolean" alwaysNotify="true" />
+        <function name="Show" />
+    </interface>
+    <children>
+        <Rectangle
+            width="1280"
+            height="720"
+            color="#0A0A0AFF" />
+        <Poster
+            id="logo"
+            uri="pkg:/images/login-logo.png"
+            width="150"
+            height="150"
+            translation="[565,50]" />
+        <Label
+            id="title"
+            text="Iniciar sesión"
+            width="1280"
+            horizAlign="center"
+            color="#FFFFFFFF"
+            translation="[0,225]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="40" />
+        </Label>
+        <Label
+            id="subtitle"
+            text="Entra con tu usuario y contraseña de OTTMTY"
+            width="1280"
+            horizAlign="center"
+            color="#AAAAAAFF"
+            translation="[0,285]">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+        <LabelList
+            id="fields"
+            translation="[370,345]"
+            itemSize="[540,56]"
+            numRows="3"
+            color="#FFFFFFFF"
+            focusedColor="#FFFFFFFF">
+            <ContentNode id="fieldsContent" role="content" />
+        </LabelList>
+        <Label
+            id="message"
+            width="1000"
+            height="80"
+            horizAlign="center"
+            wrap="true"
+            color="#FF6B6BFF"
+            translation="[140,560]">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+    </children>
+</component>

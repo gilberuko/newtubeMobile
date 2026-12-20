@@ -1,0 +1,11 @@
+{
+  inputHash: '1f60f178acadd47f93b7b412511e903a',
+  outputs: [
+    {
+      outputFilePath: 'images/logo-dark.png',
+      outputHash: 'af4ea7dd5193da156e305ec28e516ee0',
+      width: 254,
+      height: 100,
+    },
+  ],
+}

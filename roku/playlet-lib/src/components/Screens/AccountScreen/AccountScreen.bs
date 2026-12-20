@@ -1,0 +1,136 @@
+import "pkg:/components/Dialog/DialogUtils.bs"
+import "pkg:/components/Navigation/Navigation.bs"
+import "pkg:/source/utils/FocusManagement.bs"
+import "pkg:/source/utils/RemoteKeys.bs"
+import "pkg:/source/utils/Types.bs"
+
+' Cuenta OTTMTY: datos de la sesión del panel y botón para cerrar sesión.
+' La sesión la guarda el arranque de la app en la sección "OTTMTY" del registro.
+
+function Init() as void
+    m.list = m.top.findNode("AccountList")
+    m.content = m.top.findNode("AccountListContent")
+    m.top.focusable = true
+end function
+
+function OnNodeReady() as void
+    SetNavigation(invalid, RemoteKeys.Back, m.navBar)
+    SetNavigation(invalid, RemoteKeys.Left, m.navBar)
+
+    m.list.observeField("itemSelected", FuncName(OnItemSelected))
+    ShowAccount()
+end function
+
+function OnFocusChange() as void
+    if not m.top.focus
+        return
+    end if
+
+    ShowAccount()
+    NodeSetFocus(m.list, true)
+end function
+
+function OnKeyEvent(key as string, press as boolean) as boolean
+    navigation = NavigationKeyHandler(key, press)
+    return navigation.handled
+end function
+
+function ReadSession() as object
+    session = {
+        user: ""
+        expires: ""
+        trial: false
+    }
+    sec = CreateObject("roRegistrySection", "OTTMTY")
+    if sec.Exists("user")
+        session.user = sec.Read("user")
+    end if
+    if sec.Exists("expires")
+        session.expires = sec.Read("expires")
+    end if
+    if sec.Exists("trial")
+        session.trial = sec.Read("trial") = "1"
+    end if
+    return session
+end function
+
+function ShowAccount() as void
+    session = ReadSession()
+
+    expiresText = "Sin vencimiento"
+    expiresAt = Val(session.expires)
+    if expiresAt > 0
+        expiresText = FormatDate(Int(expiresAt))
+    end if
+
+    accountType = "Normal"
+    if session.trial
+        accountType = "Demo"
+    end if
+
+    titles = [
+        "Usuario: " + session.user
+        "Tipo de cuenta: " + accountType
+        "Vence: " + expiresText
+        "Cerrar sesión"
+    ]
+
+    while m.content.getChildCount() > 0
+        m.content.removeChildIndex(0)
+    end while
+    for each title in titles
+        node = m.content.createChild("ContentNode")
+        node.title = title
+    end for
+end function
+
+function FormatDate(seconds as integer) as string
+    dateTime = CreateObject("roDateTime")
+    dateTime.FromSeconds(seconds)
+    dateTime.ToLocalTime()
+    return Pad2(dateTime.GetDayOfMonth()) + "/" + Pad2(dateTime.GetMonth()) + "/" + dateTime.GetYear().ToStr()
+end function
+
+function Pad2(value as integer) as string
+    text = value.ToStr()
+    if Len(text) < 2
+        return "0" + text
+    end if
+    return text
+end function
+
+function OnItemSelected() as void
+    ' La última fila es "Cerrar sesión"
+    if m.list.itemSelected <> m.content.getChildCount() - 1
+        return
+    end if
+
+    dialog = DialogUtils.ShowDialogEx({
+        title: "Cerrar sesión"
+        message: "¿Quieres cerrar sesión? Tendrás que volver a entrar con tu usuario y contraseña."
+        buttons: ["Cerrar sesión", "Cancelar"]
+    })
+    if dialog <> invalid
+        dialog.observeField("buttonSelected", FuncName(OnLogoutDialog), ["buttonSelected"])
+    end if
+end function
+
+function OnLogoutDialog(event as object) as void
+    if event.GetData() <> 0
+        return
+    end if
+
+    ' Se anota la cuenta para avisar al panel, al abrir la app, que este equipo ya salió.
+    sec = CreateObject("roRegistrySection", "OTTMTY")
+    if sec.Exists("user") and sec.Exists("pass")
+        sec.Write("pending_user", sec.Read("user"))
+        sec.Write("pending_pass", sec.Read("pass"))
+    end if
+    keys = ["user", "pass", "host", "expires", "trial", "registered"]
+    for each key in keys
+        sec.Delete(key)
+    end for
+    sec.Flush()
+
+    m.top.getScene().exitChannel = true
+end function

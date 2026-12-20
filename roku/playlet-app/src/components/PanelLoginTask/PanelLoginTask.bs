@@ -1,0 +1,356 @@
+import "pkg:/source/PanelConfig.bs"
+
+' Valida usuario y contraseña contra el panel OTTMTY: pide la lista de servidores al panel,
+' pregunta a cada servidor Xtream si la cuenta es válida y vigente, y registra este equipo.
+' Es el mismo flujo de las apps Tube de Android.
+
+function Init() as void
+    m.top.functionName = "Execute"
+end function
+
+function Execute() as void
+    mode = m.top.mode
+    if mode = "login"
+        m.top.result = DoLogin()
+    else if mode = "revalidate"
+        m.top.result = DoRevalidate()
+    else if mode = "release"
+        DeviceCall("logout")
+        m.top.result = { status: "RELEASED" }
+    else
+        m.top.result = { status: "NO_CONNECTION" }
+    end if
+end function
+
+' Primer inicio de sesión: prueba todos los servidores del panel y registra el equipo.
+function DoLogin() as object
+    hosts = GetPortals()
+    if hosts.Count() = 0
+        return { status: "NO_CONNECTION" }
+    end if
+
+    invalidSeen = false
+    expiredSeen = false
+    for each host in hosts
+        probe = Probe(host)
+        if probe.state = "ACTIVE"
+            device = DeviceCall("login")
+            if device.state = "LIMIT"
+                return { status: "DEVICE_LIMIT", maxDevices: device.maxDevices }
+            end if
+            return {
+                status: "SUCCESS"
+                host: host
+                expires: probe.expires
+                trial: probe.trial
+                registered: device.state = "OK"
+            }
+        else if probe.state = "EXPIRED"
+            expiredSeen = true
+        else if probe.state = "INVALID"
+            invalidSeen = true
+        end if
+    end for
+
+    if expiredSeen
+        return { status: "EXPIRED" }
+    end if
+    if invalidSeen
+        return { status: "INVALID" }
+    end if
+    return { status: "NO_CONNECTION" }
+end function
+
+' Revisa una sesión guardada. Sin conexión devuelve NO_CONNECTION y la app conserva la sesión.
+function DoRevalidate() as object
+    probe = Probe(m.top.host)
+    if probe.state = "EXPIRED"
+        return { status: "EXPIRED" }
+    else if probe.state = "INVALID"
+        return { status: "INVALID" }
+    else if probe.state <> "ACTIVE"
+        return { status: "NO_CONNECTION" }
+    end if
+
+    registered = m.top.registered
+    mode = "check"
+    if not registered
+        mode = "login"
+    end if
+    device = DeviceCall(mode)
+    if device.state = "REMOVED"
+        return { status: "REMOVED" }
+    else if device.state = "LIMIT"
+        return { status: "DEVICE_LIMIT", maxDevices: device.maxDevices }
+    else if device.state = "OK"
+        registered = true
+    end if
+
+    return {
+        status: "SUCCESS"
+        host: m.top.host
+        expires: probe.expires
+        trial: probe.trial
+        registered: registered
+    }
+end function
+
+' ---- Panel: lista de servidores -------------------------------------------------
+
+function GetPortals() as object
+    list = []
+
+    ' 1) RTXRebrand.php: JSON { "<clave>": "<hexadecimal al revés>" } que contiene "portals"
+    body = HttpGet(PanelConfig.PanelBase() + "/api/RTXRebrand.php", 12000)
+    if body <> invalid
+        ' bs:disable-next-line NO_PARSE_JSON
+        outer = ParseJson(body)
+        if type(outer) = "roAssociativeArray"
+            for each key in outer
+                inner = HexReversed(AsStr(outer[key]))
+                ' bs:disable-next-line NO_PARSE_JSON
+                parsed = ParseJson(inner)
+                if type(parsed) = "roAssociativeArray" and type(parsed.portals) = "roArray"
+                    for each portal in parsed.portals
+                        if type(portal) = "roAssociativeArray"
+                            url = TrimSlash(AsStr(portal.rtxurls))
+                            if url <> ""
+                                list.Push(url)
+                            end if
+                        end if
+                    end for
+                end if
+                exit for
+            end for
+        end if
+    end if
+    if list.Count() > 0
+        return list
+    end if
+
+    ' 2) dns.php: AES-256-CBC en hexadecimal
+    dnsBody = HttpGet(PanelConfig.PanelBase() + "/api/dns.php", 12000)
+    if dnsBody <> invalid
+        ' bs:disable-next-line NO_PARSE_JSON
+        entries = ParseJson(DecryptDns(dnsBody))
+        if type(entries) = "roArray"
+            for each entry in entries
+                if type(entry) = "roAssociativeArray"
+                    url = TrimSlash(AsStr(entry.url))
+                    if url <> ""
+                        list.Push(url)
+                    end if
+                end if
+            end for
+        end if
+    end if
+    return list
+end function
+
+' ---- Servidor Xtream -------------------------------------------------------------
+
+' state: ACTIVE, EXPIRED, INVALID o NO_SERVER
+function Probe(host as string) as object
+    base = host
+    if Left(LCase(base), 4) <> "http"
+        base = "http://" + base
+    end if
+    base = TrimSlash(base)
+
+    url = base + "/player_api.php?username=" + Esc(m.top.user) + "&password=" + Esc(m.top.pass)
+    body = HttpGet(url, 12000)
+    if body = invalid
+        return { state: "NO_SERVER", expires: "", trial: false }
+    end if
+
+    ' bs:disable-next-line NO_PARSE_JSON
+    json = ParseJson(body)
+    if type(json) <> "roAssociativeArray"
+        return { state: "INVALID", expires: "", trial: false }
+    end if
+    info = json.user_info
+    if type(info) <> "roAssociativeArray"
+        return { state: "INVALID", expires: "", trial: false }
+    end if
+    if AsStr(info.auth) <> "1"
+        return { state: "INVALID", expires: "", trial: false }
+    end if
+
+    expires = AsStr(info.exp_date)
+    trial = AsStr(info.is_trial) = "1"
+    status = LCase(AsStr(info.status))
+    expiresAt = Val(expires)
+    now = CreateObject("roDateTime").AsSeconds()
+
+    if status = "expired"
+        return { state: "EXPIRED", expires: expires, trial: trial }
+    end if
+    if expiresAt > 0 and expiresAt < now
+        return { state: "EXPIRED", expires: expires, trial: trial }
+    end if
+    if status = "active"
+        return { state: "ACTIVE", expires: expires, trial: trial }
+    end if
+    return { state: "INVALID", expires: "", trial: false }
+end function
+
+' ---- Dispositivos de la cuenta --------------------------------------------------
+
+' mode: login (registra), check (comprueba) o logout (libera el lugar)
+' state: OK, LIMIT, REMOVED o UNKNOWN (el panel no lo maneja o no hubo conexión: no se bloquea a nadie)
+function DeviceCall(mode as string) as object
+    url = PanelConfig.PanelBase() + "/api/app_device.php?username=" + Esc(m.top.user)
+    url = url + "&password=" + Esc(m.top.pass)
+    url = url + "&modo=" + mode
+    url = url + "&app=" + PanelConfig.APP_KEY
+    url = url + "&device=" + Esc(m.top.deviceId)
+    url = url + "&label=" + Esc(m.top.label)
+
+    body = HttpGet(url, 12000)
+    if body = invalid
+        return { state: "UNKNOWN", maxDevices: 0 }
+    end if
+    ' bs:disable-next-line NO_PARSE_JSON
+    json = ParseJson(body)
+    if type(json) <> "roAssociativeArray"
+        return { state: "UNKNOWN", maxDevices: 0 }
+    end if
+    info = json.app_device
+    if type(info) <> "roAssociativeArray"
+        return { state: "UNKNOWN", maxDevices: 0 }
+    end if
+
+    maxDevices = AsStr(info.max).ToInt()
+    status = AsStr(info.status)
+    if status = "ok"
+        return { state: "OK", maxDevices: maxDevices }
+    else if status = "limit"
+        return { state: "LIMIT", maxDevices: maxDevices }
+    else if status = "removed"
+        return { state: "REMOVED", maxDevices: maxDevices }
+    end if
+    return { state: "UNKNOWN", maxDevices: maxDevices }
+end function
+
+' ---- HTTP y descifrado -----------------------------------------------------------
+
+' Devuelve el texto de la respuesta o invalid si no hubo conexión o el servidor respondió con error.
+function HttpGet(url as string, timeoutMs as integer) as dynamic
+    port = CreateObject("roMessagePort")
+    http = CreateObject("roUrlTransfer")
+    http.SetUrl(url)
+    http.SetMessagePort(port)
+    http.SetCertificatesFile("common:/certs/ca-bundle.crt")
+    http.InitClientCertificates()
+    http.EnableEncodings(true)
+    http.AddHeader("Accept", "application/json")
+    if not http.AsyncGetToString()
+        return invalid
+    end if
+
+    msg = wait(timeoutMs, port)
+    if msg = invalid
+        http.AsyncCancel()
+        return invalid
+    end if
+    if type(msg) <> "roUrlEvent"
+        return invalid
+    end if
+    code = msg.GetResponseCode()
+    if code < 200 or code > 299
+        return invalid
+    end if
+    return msg.GetString()
+end function
+
+function Esc(value as string) as string
+    http = CreateObject("roUrlTransfer")
+    return http.Escape(value)
+end function
+
+function TrimSlash(text as string) as string
+    result = text.Trim()
+    while Right(result, 1) = "/"
+        result = Left(result, Len(result) - 1)
+    end while
+    return result
+end function
+
+' Convierte cualquier valor simple del JSON en texto.
+function AsStr(value as dynamic) as string
+    if value = invalid
+        return ""
+    end if
+    valueType = type(value)
+    if valueType = "roString" or valueType = "String"
+        return value
+    else if valueType = "roInt" or valueType = "roInteger" or valueType = "Integer" or valueType = "roLongInteger" or valueType = "LongInteger"
+        return Str(value).Trim()
+    else if valueType = "roFloat" or valueType = "Float" or valueType = "roDouble" or valueType = "Double"
+        return Str(Int(value)).Trim()
+    else if valueType = "roBoolean" or valueType = "Boolean"
+        if value
+            return "1"
+        end if
+        return "0"
+    end if
+    return ""
+end function
+
+' Texto volteado y convertido de hexadecimal a texto.
+function HexReversed(text as string) as string
+    source = text.Trim()
+    reversed = ""
+    for index = Len(source) to 1 step -1
+        reversed = reversed + Mid(source, index, 1)
+    end for
+    if not IsHex(reversed)
+        return ""
+    end if
+    bytes = CreateObject("roByteArray")
+    bytes.FromHexString(reversed)
+    return bytes.ToAsciiString()
+end function
+
+' Hexadecimal cifrado con AES-256-CBC más, al final, la clave (16 caracteres) al revés.
+function DecryptDns(text as string) as string
+    source = text.Trim()
+    if Len(source) <= 16
+        return ""
+    end if
+
+    keyReversed = Right(source, 16)
+    key = ""
+    for index = Len(keyReversed) to 1 step -1
+        key = key + Mid(keyReversed, index, 1)
+    end for
+
+    dataHex = Left(source, Len(source) - 16)
+    if not IsHex(dataHex)
+        return ""
+    end if
+    data = CreateObject("roByteArray")
+    data.FromHexString(dataHex)
+
+    keyBytes = CreateObject("roByteArray")
+    keyBytes.FromAsciiString(key + key)
+    ivBytes = CreateObject("roByteArray")
+    ivBytes.FromAsciiString("R4tghjg^425(@#Gg")
+
+    cipher = CreateObject("roEVPCipher")
+    cipher.Setup(false, "aes-256-cbc", keyBytes.ToHexString(), ivBytes.ToHexString(), 1)
+    output = cipher.Process(data)
+    if output = invalid
+        return ""
+    end if
+    return output.ToAsciiString()
+end function
+
+' Verdadero si el texto es hexadecimal de largo par.
+function IsHex(text as string) as boolean
+    if Len(text) = 0 or Len(text) mod 2 <> 0
+        return false
+    end if
+    regex = CreateObject("roRegex", "^[0-9a-fA-F]+$", "")
+    return regex.IsMatch(text)
+end function

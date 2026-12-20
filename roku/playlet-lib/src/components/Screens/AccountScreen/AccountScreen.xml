@@ -1,0 +1,14 @@
+<component name="AccountScreen" extends="Group" includes="AutoBind,Focus">
+    <interface>
+        <field id="navBar" type="node" bind="/NavBar" />
+    </interface>
+    <children>
+        <LabelList
+            id="AccountList"
+            translation="[130,92]"
+            itemSize="[1020,56]"
+            font="font:SmallestBoldSystemFont">
+            <ContentNode id="AccountListContent" role="content" />
+        </LabelList>
+    </children>
+</component>

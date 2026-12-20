@@ -53,3 +53,10 @@ NewTube is an independent, unofficial fork of **SmartTube** (© yuliskov, MIT �
 https://github.com/yuliskov/SmartTube). Not affiliated with or endorsed by
 SmartTube's developer, Google, or YouTube. "YouTube" and "Android" are
 trademarks of Google LLC.
+
+## Playlet (carpeta `roku/`)
+
+La app de Roku (OTTMTY-TUBE) es una modificación de **Playlet** © Brahim Hadriche (iBicha),
+licenciada bajo **AGPL-3.0** (https://www.gnu.org/licenses/agpl-3.0.html). Proyecto original:
+https://github.com/iBicha/playlet. El texto de la licencia está en `roku/LICENSE`; los cambios están en este
+repositorio y su código fuente se mantiene disponible junto con la app.
