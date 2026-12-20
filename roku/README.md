@@ -11,7 +11,7 @@ bajo licencia **AGPL-3.0** (ver `LICENSE`). Al distribuir la app hay que dejar d
 - Menú sin "Información" ni "Control remoto"; en su lugar está **Cuenta** (usuario, vencimiento y cerrar sesión).
 - Todo el texto visible dice OTTMTY-TUBE y el logo es el de las apps Tube.
 - Solo usa la librería que viene dentro de la app (no descarga otra de internet) y los diagnósticos vienen apagados.
-- El panel reconoce este equipo con la clave `tubetv` (ver `playlet-app/src/source/PanelConfig.bs`).
+- El panel reconoce este equipo con la clave `tuberoku` (ver `playlet-app/src/source/PanelConfig.bs`).
 
 ## Compilar
 

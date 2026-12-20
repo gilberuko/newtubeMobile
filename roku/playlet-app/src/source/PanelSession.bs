@@ -85,21 +85,22 @@ namespace PanelSession
         return pending
     end function
 
-    ' Identificador de este equipo para el panel (de 8 a 64 letras, números, guion o guion bajo).
+    ' Identificador corto de este equipo para el panel: "rk-" y 8 caracteres (el panel lo muestra como RK-XXXXXXXX).
     function DeviceId() as string
         sec = CreateObject("roRegistrySection", PanelConfig.SECTION)
         if sec.Exists("device_id")
             saved = sec.Read("device_id")
-            if Len(saved) >= 8
+            if Left(saved, 3) = "rk-" and Len(saved) = 11
                 return saved
             end if
         end if
         info = CreateObject("roDeviceInfo")
-        regex = CreateObject("roRegex", "[^a-z0-9_-]", "")
-        id = regex.ReplaceAll(LCase(info.GetChannelClientId()), "")
-        if Len(id) < 8
-            id = regex.ReplaceAll(LCase(info.GetRandomUUID()), "")
+        regex = CreateObject("roRegex", "[^a-z0-9]", "")
+        raw = regex.ReplaceAll(LCase(info.GetChannelClientId()), "")
+        if Len(raw) < 8
+            raw = regex.ReplaceAll(LCase(info.GetRandomUUID()), "")
         end if
+        id = "rk-" + Left(raw, 8)
         sec.Write("device_id", id)
         sec.Flush()
         return id
