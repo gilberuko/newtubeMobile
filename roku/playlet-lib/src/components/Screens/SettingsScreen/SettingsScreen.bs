@@ -29,7 +29,11 @@ function OnNodeReady()
     model = m.preferences.prefsModel
     previousCategory = invalid
     previousControl = invalid
+    ' Categorías técnicas ocultas para el usuario común (siguen existiendo con sus valores por defecto).
     for each item in model
+        if item.key = "backend" or item.key = "invidious" or item.key = "dev"
+            continue for
+        end if
         container = m.container.createChild("Group")
         category = CreateCategoryNode(item, container, startX, startY)
         if m.firstCategory = invalid
