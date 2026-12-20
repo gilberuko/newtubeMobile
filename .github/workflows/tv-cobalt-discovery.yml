@@ -1,0 +1,58 @@
+name: TV Cobalt discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [tv-cobalt]
+    paths: [".github/workflows/tv-cobalt-discovery.yml"]
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reporte
+        run: |
+          set -x
+          mkdir -p /tmp/rep && cd /tmp/rep
+          npm view @foxreis/tizentube version dist-tags > versions.txt 2>&1 || true
+          npm pack @foxreis/tizentube > pack.txt 2>&1 || true
+          tar xzf *.tgz || true
+          ls -la package package/dist > files.txt 2>&1 || true
+          cp package/dist/userScript.js userScript.js || true
+          cp package/package.json pkg.json || true
+          curl -sL -o cobalt-arm.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk || true
+          sha256sum cobalt-arm.apk > apk.sha 2>&1 || true
+          ls -l cobalt-arm.apk >> apk.sha || true
+          python3 - <<'PY'
+          import re
+          s=open('userScript.js',encoding='utf-8',errors='replace').read()
+          out=[]
+          out.append('size %d'%len(s))
+          lits=set()
+          for m in re.finditer(r'(["\'`])((?:(?!\1)[^\\\n]|\\.){0,300})\1',s):
+              t=m.group(2)
+              l=t.lower()
+              if 'tizentube' in l or 'cobalt' in l:
+                  lits.add(t)
+          out.append('== literales con TizenTube/Cobalt: %d'%len(lits))
+          out+=sorted(lits)
+          out.append('== URLs')
+          out+=sorted(set(re.findall(r'https?://[A-Za-z0-9_./:%?&=@#~+-]{4,150}',s)))
+          out.append('== contextos update')
+          for kw in ['api.github.com','releases/latest','checkForUpdates','InstallApk','DownloadApk','h5vcc.tizentube.','h5vcc.']:
+              for m in list(re.finditer(re.escape(kw),s))[:12]:
+                  a=max(0,m.start()-150); b=min(len(s),m.end()+250)
+                  out.append('--- %s @%d\n%s'%(kw,m.start(),s[a:b].replace('\n',' ')))
+          open('report.txt','w').write('\n'.join(out))
+          PY
+          ls -la
+      - name: Publicar reporte
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git checkout --orphan tv-cobalt-logs
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/rep/report.txt /tmp/rep/versions.txt /tmp/rep/files.txt /tmp/rep/apk.sha /tmp/rep/pkg.json /tmp/rep/userScript.js . 2>/dev/null || true
+          git add -A
+          git commit -q -m "reporte"
+          git push -f origin tv-cobalt-logs
