@@ -7,7 +7,7 @@
         <Rectangle
             width="1280"
             height="720"
-            color="#141418FF" />
+            color="#202024FF" />
         <Poster
             id="logo"
             uri="pkg:/images/login-logo.png"

@@ -7,7 +7,7 @@ import "pkg:/source/Registry.bs"
 
 function Init() as void
     m.scene = m.top.getScene()
-    m.top.backgroundColor = "#141418FF"
+    m.top.backgroundColor = "#202024FF"
     m.top.backgroundURI = ""
 
     m.loadingIndicator = m.top.findNode("LoadingIndicator")
