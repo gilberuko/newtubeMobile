@@ -1,0 +1,16 @@
+package:
+total 60
+drwxr-xr-x 3 runner runner  4096 Dec 20 16:43 .
+drwxr-xr-x 3 runner runner  4096 Dec 20 16:43 ..
+-rw-r--r-- 1 runner runner    68 Oct 26  1985 .gitattributes
+-rw-r--r-- 1 runner runner 35803 Oct 26  1985 LICENSE
+-rw-r--r-- 1 runner runner  1840 Oct 26  1985 README.md
+drwxr-xr-x 2 runner runner  4096 Dec 20 16:43 dist
+-rw-r--r-- 1 runner runner   733 Oct 26  1985 package.json
+
+package/dist:
+total 1968
+drwxr-xr-x 2 runner runner    4096 Dec 20 16:43 .
+drwxr-xr-x 3 runner runner    4096 Dec 20 16:43 ..
+-rw-r--r-- 1 runner runner 1307801 Oct 26  1985 service.js
+-rw-r--r-- 1 runner runner  692985 Oct 26  1985 userScript.js

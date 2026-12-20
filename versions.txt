@@ -1,0 +1,2 @@
+version = '1.15.2'
+dist-tags = { beta: '1.9.1-beta2', latest: '1.15.2' }

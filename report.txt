@@ -1,0 +1,521 @@
+size 662718
+== literales con TizenTube/Cobalt: 416
+%c[TizenTube Subtitle Localization] Added "Tizen Languages" section
+%c[TizenTube Subtitle Localization] Adding "Tizen Languages" section with ${h.length} additional languages
+%c[TizenTube Subtitle Localization] Adding user's local language: ${u.name} (${u.code})
+%c[TizenTube Subtitle Localization] All languages already present in menu
+%c[TizenTube Subtitle Localization] User's language ${u.name} already exists in menu
+),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArchitecture&&(a=window.h5vcc.tizentube.GetArchitecture()),o=a?
+)}function ro(e){var t=window.h5vcc.tizentube.GetVersion(),i=Math.floor(Date.now()/1e3);fetch(
+,icon:null}]},window.h5vcc&&window.h5vcc.tizentube?{name:ga(
+,value:e}))},window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga(
+,{version:window.h5vcc.tizentube.GetVersion()}),options:[Ha({title:ga(
+2. Bagikan TizenTube kepada orang lain.
+2. Chia sẻ TizenTube với mọi người.
+2. Comparte TizenTube con otras personas.
+2. Comparte TizenTube con otros.
+2. Compartilhe o TizenTube com outros.
+2. Condividi TizenTube con altri.
+2. Dalieties ar TizenTube ar citiem.
+2. Del TizenTube med andre.
+2. Distribuie TizenTube altora.
+2. Faites connaître TizenTube autour de vous.
+2. Jaa TizenTubea muille.
+2. Oszd meg a TizenTube-ot másokkal
+2. Partilha o TizenTube com outras pessoas.
+2. Pasidalinkite „TizenTube“ su kitais.
+2. Podelite TizenTube sa drugima.
+2. Podijelite TizenTube s drugima.
+2. Podijelite TizenTube sa drugima.
+2. Poleć TizenTube znajomym.
+2. Sdílejte TizenTube s ostatními.
+2. Share TizenTube with others.
+2. Teile TizenTube mit anderen.
+2. TizenTube tətbiqini başqaları ilə paylaş.
+2. TizenTube yIlatlh.
+2. TizenTube を他の人へ共有しましょう。
+2. TizenTube'u başkalarıyla paylaşın.
+2. Μοιραστείτε το TizenTube με άλλους.
+2. Поделитесь TizenTube с другими.
+2. Поділіться TizenTube з іншими.
+2. مشاركة TizenTube مع الآخرين.
+2. 分享 TizenTube 給其他人。
+2. 将 TizenTube 分享给其他人。
+A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}
+A testreszabáshoz navigálj a TizenTube beállításokra
+Abrir Configuraciones de TizenTube
+Abrir Configurações do TizenTube
+Abrir configuración de TizenTube
+Abrir definições do TizenTube
+Aby przejść do ustawień, wejdź w ustawienia i wybierz Ustawienia TizenTube.
+Actualizador de TizenTube Cobalt
+Actualizator TizenTube Cobalt
+Administrar actualizaciones de TizenTube Cobalt
+Administrér TizenTube Cobalt-opdateringer
+Afișează mesajul de bun venit TizenTube
+Aggiorna TizenTube Cobalt
+Ako uživate u korištenju TizenTube-a i želite podržati njegov razvoj, razmislite o sljedećem:
+Ako uživate u korištenju TizenTubea i želite podržati njegov razvoj, razmislite o sljedećem:
+Ako uživate u korišćenju TizenTube-a i želite da podržite njegov razvoj, razmislite o sledeće:
+Aktualizacja TizenTube
+Aktualizacje TizenTube Cobalt
+Aktualizátor TizenTube Cobalt
+Alege pagina implicită pe care TizenTube o deschide la pornire
+Apoiar o TizenTube
+Apoie o TizenTube
+Apoya a TizenTube
+Apoyar a TizenTube
+Apri Impostazioni TizenTube
+Atbalstīt TizenTube
+Atidaryti „TizenTube“ nustatymus
+Atualizador do TizenTube Cobalt
+Atvērt TizenTube iestatījumus
+Avaa TizenTube-asetukset
+Ayarlar menüsüne gidip TizenTube Ayarları'na tıklayarak ayarları açabilirsiniz.
+Bem-vindo ao TizenTube
+Benvenuto in TizenTube
+Bienvenido a TizenTube
+Bienvenue dans TizenTube
+Bine ai venit la TizenTube
+Buka Pengaturan TizenTube
+Buka pengaturan lalu klik Pengaturan TizenTube untuk mengatur fitur.
+Bạn có thể truy cập {{name}} của TizenTube bằng cách quét mã QR bên dưới.
+Bạn đang sử dụng phiên bản ({{version}}) của TizenTube Cobalt.
+Choisissez la page par défaut sur laquelle TizenTube s'ouvre au démarrage
+Choose the default page TizenTube opens to on startup
+Chào mừng đến với TizenTube
+Chọn trang mặc định mà TizenTube sẽ mở khi khởi động
+Configuraciones de TizenTube
+Configuración de TizenTube
+Configurações do TizenTube
+Cài đặt TizenTube
+Có một phiên bản mới của TizenTube Cobalt là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}
+Dacă îți place să folosești TizenTube și vrei să sprijini dezvoltarea sa, ia în considerare următoarele:
+Definições do TizenTube
+Deschide setările TizenTube
+Dobrodošli u TizenTube
+Dodieties uz iestatījumiem un noklikšķiniet uz 'TizenTube iestatījumi', lai veiktu izmaiņas.
+Dukung TizenTube
+Eikite į nustatymus ir pasirinkite „„TizenTube“ nustatymai“, jei norite juos keisti.
+Eine neue Version von TizenTube Cobalt ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}
+Elige la página predeterminada que TizenTube abre al iniciar
+Elige la página predeterminada que abrirá TizenTube al iniciar
+Escolha a página padrão que o TizenTube abrirá na inicialização
+Escolhe a página padrão que o TizenTube abre ao iniciar
+Gehe zu den Einstellungen und klicke auf TizenTube-Einstellungen.
+Gerenciar Atualizações do TizenTube Cobalt
+Gerir atualizações do TizenTube Cobalt
+Gestionar actualizaciones de TizenTube Cobalt
+Gestionează actualizările TizenTube Cobalt
+Gestisci gli aggiornamenti di TizenTube Cobalt
+Go to settings and click on TizenTube Settings for settings.
+Gå til indstillinger, og klik på TizenTube-indstillinger for at åbne indstillingerne.
+Gérez les mises à jour de TizenTube Cobalt
+Ha tetszik a TizenTube és támogatnád a fejlesztését:
+Hiển thị thông báo chào mừng TizenTube
+Hvis du nyder at bruge TizenTube og gerne vil støtte dets udvikling, kan du overveje følgende:
+Idite u podešavanja i kliknite na 'TizenTube podešavanja' za konfiguraciju.
+Idite u postavke i kliknite na 'TizenTube postavke' za konfiguraciju.
+If you enjoy using TizenTube and would like to support its development, consider the following:
+Impostazioni TizenTube
+Izaberite podrazumevanu stranicu koja se otvara pri pokretanju TizenTube-a
+Izvēlieties noklusējuma lapu, kuru TizenTube atvērs palaišanas brīdī
+Ja jums patīk lietot TizenTube un vēlaties atbalstīt tā izstrādi, apsveriet sekojošo:
+Jei jums patinka naudotis „TizenTube“ ir norėtumėte paremti projekto vystymą, apsvarstykite šias galimybes:
+Jeśli podoba Ci się TizenTube i chcesz pomóc w jego rozwoju, oto co możesz zrobić:
+Jika Anda senang menggunakan TizenTube dan ingin mendukung pengembangannya, pertimbangkan hal berikut:
+Jos pidät TizenTuben käytöstä ja haluat tukea sen kehitystä, harkitse seuraavaa:
+Kelola pembaruan TizenTube Cobalt
+Laipni lūdzam TizenTube
+Manage TizenTube Cobalt updates
+Mergi la setări și dă click pe Setările TizenTube pentru opțiuni.
+Mise à jour de TizenTube
+Mises à jour de TizenTube Cobalt
+Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/25.lts.30.1034958-gold (unlike Gecko) v8/8.8.278.17-jit ${t.rasterizer} Starboard/15, ${t.manufacturer}_${t.deviceType}_${t.chipsetModel}_${t.modelYear}/${t.firmwareVersion} (${t.brand}, ${t.model}) com.google.android.youtube.tv/5.30.301
+Mở Cài đặt TizenTube
+Nastavení TizenTube
+Navega até às definições e clica em 'Definições do TizenTube'.
+Nowa wersja TizenTube Cobalt jest dostępna: {{latestVersion}}, zainstalowana: {{currentVersion}}
+Nyisd meg a TizenTube beállításokat
+Nếu bạn thích sử dụng TizenTube và muốn ủng hộ đội ngũ phát triển dự án này, hãy:
+Odaberite zadanu stranicu koja se otvara pri pokretanju TizenTube-a
+Odaberite zadanu stranicu koja se otvara pri pokretanju TizenTubea
+Open TizenTube Settings
+Otevřít TizenTube Nastavení
+Otvori TizenTube podešavanja
+Otvori TizenTube postavke
+Otwórz ustawienia TizenTube
+Ouvrir les paramètres de TizenTube
+Parametrlərə keç və “TizenTube parametrləri” bölməsini seç.
+Paramètres de TizenTube
+Paremkite „TizenTube“
+Pasirinkite numatytąjį puslapį, kurį „TizenTube“ atidarys paleidimo metu
+Pembaruan TizenTube Cobalt
+Pengaturan TizenTube
+Pilih halaman default yang dibuka TizenTube saat startup
+Podpořte TizenTube
+Podrži TizenTube
+Pokud se vám líbí TizenTube a chcete podpořit vývoj, zvažte následující:
+Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení TizenTube.
+Pārvaldīt TizenTube Cobalt atjauninājumus
+Quản lý các bản cập nhật TizenTube Cobalt
+Rendez-vous dans les paramètres et cliquez sur « Paramètres de TizenTube ».
+Rodyti „TizenTube“ pasisveikinimą
+Se gostas de usar o TizenTube e queres apoiar o seu desenvolvimento, considera o seguinte:
+Se ti sta piacendo TizenTube e vuoi supportare il suo sviluppo, considera di:
+Se você gosta de usar o TizenTube e gostaria de apoiar o seu desenvolvimento, considere o seguinte:
+Selamat Datang di TizenTube
+Seleziona la pagina che TizenTube aprirà all'avvio
+Setări TizenTube
+Si disfrutas de TizenTube y quieres apoyar su desarrollo, considera lo siguiente:
+Si disfrutas usar TizenTube y te gustaría apoyar su desarrollo, considera lo siguiente:
+Si vous aimez utiliser TizenTube et souhaitez soutenir son développement, voici quelques possibilités :
+Sie verwenden die neueste Version ({{version}}) von TizenTube Cobalt.
+Siirry asetuksiin ja avaa TizenTube-asetukset.
+Soutenir TizenTube
+Správa aktualizací TizenTube Cobalt
+Støt TizenTube
+Support TizenTube
+Supporta TizenTube
+Susține TizenTube
+Sveiki! Čia – „TizenTube“
+Tervetuloa TizenTubeen
+TizenTube
+TizenTube Ayarları
+TizenTube Ayarlarını Aç
+TizenTube Cobalt Güncelleyici
+TizenTube Cobalt Updater
+TizenTube Cobalt Updates verwalten
+TizenTube Cobalt atjauninātājs
+TizenTube Cobalt ažuriranje
+TizenTube Cobalt chu'ghach
+TizenTube Cobalt güncellemelerini yönetin
+TizenTube Cobalt tətbiqinin son versiyasından ({{version}}) istifadə edirsən.
+TizenTube Cobalt yeniləmələrini idarə et
+TizenTube Cobalt yeniləyicisi
+TizenTube Cobalt üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}
+TizenTube Cobalt の新しいバージョンが利用可能です: {{latestVersion}}、現在: {{currentVersion}}
+TizenTube Cobalt の更新
+TizenTube Cobalt の更新を管理します
+TizenTube Cobalt の最新のバージョン ({{version}}) を使用しています。
+TizenTube Cobalt 更新工具
+TizenTube Cobalt 有新版本：{{latestVersion}}，当前版本：{{currentVersion}}
+TizenTube Cobalt'in en son sürümünü ({{version}}) kullanıyorsunuz.
+TizenTube Cobalt'in yeni bir sürümü mevcut: {{latestVersion}}, şu anki sürüm: {{currentVersion}}
+TizenTube Güncel
+TizenTube Güncellemesi
+TizenTube Settings
+TizenTube Subtitle Localization: Already patched.
+TizenTube Subtitle Localization: Could not determine user country code
+TizenTube Subtitle Localization: Could not find resolveCommand instance.
+TizenTube Subtitle Localization: Could not infer language for country
+TizenTube Subtitle Localization: Error getting country code:
+TizenTube Subtitle Localization: Module loaded, waiting for YouTube TV...
+TizenTube Subtitle Localization: No language mapping found for country code: ${l}
+TizenTube Subtitle Localization: Patch successful!
+TizenTube Update
+TizenTube aktualdır
+TizenTube başlayanda açılacaq standart səhifəni seç
+TizenTube beállítások
+TizenTube choHtaHghach
+TizenTube choHtaHghach yIpoS
+TizenTube est à jour
+TizenTube güncelleme denetimi başarısız oldu
+TizenTube iestatījumi
+TizenTube ile
+TizenTube ilə
+TizenTube indítóüzenet megjelenítése
+TizenTube is up to date
+TizenTube ist auf dem neuesten Stand
+TizenTube jest aktualne
+TizenTube không thể cập nhật được
+TizenTube parametrləri
+TizenTube parametrlərini aç
+TizenTube podešavanja
+TizenTube postavke
+TizenTube salamlama mesajını göstər
+TizenTube tətbiqinə dəstək ol
+TizenTube tətbiqinə xoş gəlmisən
+TizenTube unterstützen
+TizenTube update check failed
+TizenTube xoşuna gəlirsə və inkişafına dəstək olmaq istəyirsənsə, bunları edə bilərsən:
+TizenTube yIQah
+TizenTube yIQah:
+TizenTube yeniləmələri yoxlanılmadı
+TizenTube yeniləməsi
+TizenTube đang cập nhật
+TizenTube đang ở phiên bản mới nhất
+TizenTube обновлён до последней версии
+TizenTube оновлено
+TizenTube إعدادات
+TizenTube の更新の確認に失敗しました
+TizenTube の設定
+TizenTube の設定を開きます
+TizenTube の起動時にデフォルトで表示するページを選択してください
+TizenTube は最新の状態です
+TizenTube へようこそ
+TizenTube をサポート
+TizenTube を使用して気に入ったならば、以下をご検討ください:
+TizenTube を更新
+TizenTube 已是最新版本
+TizenTube 更新
+TizenTube 检查更新失败
+TizenTube 設定
+TizenTube 设置
+TizenTube'a Hoş Geldiniz
+TizenTube'u Destekleyin
+TizenTube'u kullanmaktan memnunsanız ve geliştirilmesini desteklemek istiyorsanız, şunları değerlendirebilirsiniz:
+TizenTube'un açılışta varsayılan olarak açacağı sayfayı seçin
+TizenTube-Daq yI'el!
+TizenTube-Einstellungen
+TizenTube-Einstellungen öffnen
+TizenTube-Update
+TizenTube-asetukset
+TizenTube-indstillinger
+TizenTube: failed to mark feedback:
+TizenTube: failed to send feedback:
+Trình cập nhật TizenTube Cobalt
+Tue TizenTubea
+Támogasd a TizenTube-ot
+Une nouvelle version de TizenTube Cobalt est disponible : {{latestVersion}}, version actuelle : {{currentVersion}}
+Upravljajte TizenTube Cobalt ažuriranjima
+Ustawienia TizenTube
+Używasz już najnowszej wersji ({{version}}) TizenTube Cobalt.
+Vai su Impostazioni e seleziona Impostazioni TizenTube per la configurazione.
+Valdykite „TizenTube Cobalt“ naujinimus
+Valitse oletussivu, johon TizenTube avautuu käynnistyksessä
+Ve a ajustes y haz clic en Configuración de TizenTube para ajustarla.
+Ve a configuraciones y haz click en configuraciones de TizenTube para ajustes.
+Velkommen til TizenTube
+Vous utilisez la dernière version ({{version}}) de TizenTube Cobalt.
+Vào mục Cài đặt và nhấp vào Cài đặt TizenTube để tùy chỉnh.
+Vá até as Configurações e clique em Configurações do TizenTube para abrir as configurações.
+Válaszd ki azt az oldalt, amit a TizenTube nyit meg indításkor
+Vælg den standardside, TizenTube åbner ved opstart
+Vítejte v TizenTube
+Welcome to TizenTube
+Wenn dir TizenTube gefällt und du seine Entwicklung unterstützen möchtest, ziehe Folgendes in Betracht:
+Wesprzyj TizenTube
+Willkommen bei TizenTube
+Witaj w TizenTube
+Wybierz domyślną stronę, która otwiera się po uruchomieniu TizenTube
+Wähle die Standardseite, die TizenTube beim Start öffnet
+You are using the latest version ({{version}}) of TizenTube Cobalt.
+Za pomocą TizenTube
+Zarządzaj aktualizacjami TizenTube Cobalt
+Zvolte výchozí stránku, na kterou TizenTube přejde při spuštění
+avec TizenTube
+https://github.com/reisxd/TizenTube
+https://t.me/tizentubecobaltofficial
+https://t.me/tizentubeofficial
+https://tizentube.6513006.xyz
+mit TizenTube
+player.withTizenTube
+tizentube-clock
+tizentube_category
+tizentube_open_action
+với TizenTube
+with TizenTube
+}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga(
+Åbn TizenTube-indstillinger
+Échec de la recherche de mises à jour de TizenTube
+Überprüfung auf TizenTube-Updates fehlgeschlagen
+Üdvözöl a TizenTube!
+Άνοιγμα ρυθμίσεων TizenTube
+Έναρξη TizenTube
+Διαχειριστείτε τις ενημερώσεις του TizenTube Cobalt
+Εάν σας αρέσει να χρησιμοποιείτε το TizenTube και θέλετε να υποστηρίξετε την ανάπτυξή του, λάβετε υπ'όψη τα εξής:
+Εμφάνιση μηνύματος καλωσορίσματος TizenTube
+Ενημερωτής TizenTube Cobalt
+Επιλέξτε την εξ'ορισμού σελίδα στην οποία ανοίγει το TizenTube κατά την έναρξη
+Καλώς ήρθατε στο TizenTube
+Μεταβείτε στις ρυθμίσεις και κάντε κλικ στις ρυθμίσεις TizenTube για επιλογές.
+Υποστηρίξτε το TizenTube
+Ви використовуєте найновішу версію TizenTube Cobalt ({{version}}).
+Виберіть сторінку, яка відкриватиметься під час запуску TizenTube
+Вы используете последнюю версию TizenTube Cobalt. ({{version}})
+Выберите страницу, которая будет открываться при запуске TizenTube
+Відкрити налаштування TizenTube
+Добро пожаловать в TizenTube
+Доступна нова версія TizenTube Cobalt: {{latestVersion}}, поточна версія: {{currentVersion}}
+Доступна новая версия TizenTube Cobalt: {{latestVersion}}, текущая: {{currentVersion}}
+Если вам нравится использовать TizenTube и вы хотите поддержать его развитие, рассмотрите следующие варианты:
+Керування оновленнями TizenTube Cobalt
+Ласкаво просимо до TizenTube
+Налаштування TizenTube
+Настройки TizenTube
+Не вдалося перевірити оновлення TizenTube
+Не удалось проверить обновления TizenTube
+Обновление TizenTube
+Обновление TizenTube Cobalt
+Оновлення TizenTube
+Оновлення TizenTube Cobalt
+Открыть настройки TizenTube
+Перейдите в настройки и нажмите «Настройки TizenTube».
+Перейдіть у налаштування та натисніть «Налаштування TizenTube».
+Поддержать TizenTube
+Підтримати TizenTube
+Управление обновлениями TizenTube Cobalt
+Якщо вам подобається користуватися TizenTube і ви хочете підтримати його розвиток, зверніть увагу на такі варіанти:
+з TizenTube
+с TizenTube
+أداة تحديث TizenTube Cobalt
+إدارة تحديثات TizenTube Cobalt
+إذا كنت تستمتع باستخدام TizenTube وترغب في دعم تطويره، يمكنك القيام بما يلي:
+انتقل إلى الإعدادات واضغط على إعدادات TizenTube.
+دعم TizenTube
+فتح إعدادات TizenTube
+مرحبًا بك في TizenTube
+Ủng hộ TizenTube
+„TizenTube Cobalt“ naujinimo įrankis
+„TizenTube“ nustatymai
+❤️ Arată-ți sprijinul pentru TizenTube și dezvoltarea sa
+❤️ Atbalstiet TizenTube un tā izstrādi
+❤️ Demonstra apoio ao TizenTube e ao seu desenvolvimento
+❤️ Fejezd ki a köszöneted a TizenTube és azok fejlesztései felé
+❤️ Mostra supporto per TizenTube e il suo sviluppo
+❤️ Mostre apoio pelo TizenTube e seu desenvolvimento
+❤️ Muestra tu apoyo a TizenTube y su desarrollo
+❤️ Okaż wsparcie dla TizenTube i jego rozwoju
+❤️ Parodykite paramą „TizenTube“ ir jo vystymui
+❤️ Podržite razvoj TizenTube projekta
+❤️ Podržite razvoj TizenTubea
+❤️ Show support for TizenTube and its development
+❤️ Soutenez TizenTube et son développement
+❤️ Thể hiện sự ủng hộ dành cho TizenTube và đội ngũ phát triển!
+❤️ TizenTube tətbiqinə və inkişafına dəstək ol
+❤️ TizenTube yIQah
+❤️ TizenTube と開発をサポートしましょう
+❤️ TizenTube'a ve geliştirilmesine destek olun
+❤️ Tue TizenTubea ja sen kehitystä
+❤️ Tunjukkan dukungan untuk TizenTube dan pengembangannya
+❤️ Unterstütze TizenTube und seine Entwicklung
+❤️ Vis støtte til TizenTube og dets udvikling
+❤️ Vyjádřete podporu TizenTube a přispějte k jeho vývoji
+❤️ Δείξτε υποστήριξη για το TizenTube και την ανάπτυξή του
+❤️ Поддержите TizenTube и его разработку
+❤️ Підтримайте TizenTube та його розвиток
+❤️ أظهر دعمك لـ TizenTube وتطويره
+❤️ 支持 TizenTube 及其开发
+❤️ 支持 TizenTube 與其開發
+使用 TizenTube
+如果你喜歡使用 TizenTube，並想支持它的開發，可以參考以下方式:
+如果您喜欢使用 TizenTube 并希望支持其开发，可以考虑以下方式：
+您正在使用最新版本的 TizenTube Cobalt（{{version}}）。
+打开 TizenTube 设置
+支持 TizenTube
+支持TizenTube
+显示 TizenTube 欢迎消息
+欢迎使用 TizenTube
+歡迎使用 TizenTube
+管理 TizenTube Cobalt 更新
+設定画面から「TizenTube の設定」を選択して設定を行ってください。
+請前往設定，點選 TizenTube 設定以進行相關設定
+请前往设置，点击“TizenTube 设置”进行配置。
+选择 TizenTube 启动时默认打开的页面
+選擇 TizenTube 啟動時預設開啟的頁面
+開啟 TizenTube 設定
+顯示 TT(TizenTube)歡迎訊息
+== URLs
+http://localhost:8099/cors-bypass/
+https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest
+https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=
+https://dearrow.ajay.app/
+https://discord.gg/m2P7v8Y2qR
+https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE
+https://github.com/reisxd/TizenTube
+https://github.com/sponsors/reisxd
+https://github.com/webosbrew/youtube-webos/commit/4fbe38a18df31ddd62b6cf15f141dd58e1d1a71d
+https://github.com/zloirock/core-js
+https://github.com/zloirock/core-js/blob/v3.46.0/LICENSE
+https://i.ytimg.com/vi/
+https://locize.com
+https://sponsor.ajay.app
+https://sponsor.ajay.app/
+https://sponsor.ajay.app/api/branding?videoID=
+https://sponsor.ajay.app/api/skipSegments/
+https://t.me/tizentubecobaltofficial
+https://t.me/tizentubeofficial
+https://tizentube.6513006.xyz
+https://www.buymeacoffee.com/reisxd
+https://www.gstatic.com/ytlr/img/parent_code.png
+https://www.i18next.com/translation-function/formatting
+https://www.youtube.com/@tizenbrew
+https://www.youtube.com/watch?v=
+== contextos update
+--- api.github.com @398897
+player.playbackSpeed.title"),Wa(n,t),"tt-speed")}function ro(e){var t=window.h5vcc.tizentube.GetVersion(),i=Math.floor(Date.now()/1e3);fetch("https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest").then(e=>{if(!e.ok)throw new Error("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArc
+--- releases/latest @398941
+ed")}function ro(e){var t=window.h5vcc.tizentube.GetVersion(),i=Math.floor(Date.now()/1e3);fetch("https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest").then(e=>{if(!e.ok)throw new Error("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArchitecture&&(a=window.h5vcc.tizentube.GetArchi
+--- checkForUpdates @86178
+:{title:"TizenTube Cobalt Updater",menuSubtitle:"Administrér TizenTube Cobalt-opdateringer",versionSubtitle:"Nuværende version: {{version}}",options:{checkForUpdates:"Søg efter opdateringer",checkForUpdatesOnStartup:"Søg efter opdateringer ved opstart"},updateAvailable:{title:"Update Available",subtitle:"A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"},releaseDate:
+--- checkForUpdates @86219
+btitle:"Administrér TizenTube Cobalt-opdateringer",versionSubtitle:"Nuværende version: {{version}}",options:{checkForUpdates:"Søg efter opdateringer",checkForUpdatesOnStartup:"Søg efter opdateringer ved opstart"},updateAvailable:{title:"Update Available",subtitle:"A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"},releaseDate:"Release Date: {{date}}",updateNow:{title
+--- checkForUpdates @94705
+s"}},updater:{title:"TizenTube Cobalt Updater",menuSubtitle:"Manage TizenTube Cobalt updates",versionSubtitle:"Current version: {{version}}",options:{checkForUpdates:"Check for updates",checkForUpdatesOnStartup:"Check for updates on startup"},updateAvailable:{title:"Update Available",subtitle:"A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"},releaseDate:"Release Da
+--- checkForUpdates @94741
+t Updater",menuSubtitle:"Manage TizenTube Cobalt updates",versionSubtitle:"Current version: {{version}}",options:{checkForUpdates:"Check for updates",checkForUpdatesOnStartup:"Check for updates on startup"},updateAvailable:{title:"Update Available",subtitle:"A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"},releaseDate:"Release Date: {{date}}",updateNow:{title:"Upda
+--- checkForUpdates @103497
+r:{title:"TizenTube Cobalt yeniləyicisi",menuSubtitle:"TizenTube Cobalt yeniləmələrini idarə et",versionSubtitle:"Cari versiya: {{version}}",options:{checkForUpdates:"Yeniləmələri yoxla",checkForUpdatesOnStartup:"Başlanğıcda yeniləmələri yoxla"},updateAvailable:{title:"Yeniləmə mövcuddur",subtitle:"TizenTube Cobalt üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"},releaseDate:"Buraxılış tarixi: {{
+--- checkForUpdates @103534
+si",menuSubtitle:"TizenTube Cobalt yeniləmələrini idarə et",versionSubtitle:"Cari versiya: {{version}}",options:{checkForUpdates:"Yeniləmələri yoxla",checkForUpdatesOnStartup:"Başlanğıcda yeniləmələri yoxla"},updateAvailable:{title:"Yeniləmə mövcuddur",subtitle:"TizenTube Cobalt üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"},releaseDate:"Buraxılış tarixi: {{date}}",updateNow:{title:"İndi yenilə
+--- checkForUpdates @112304
+{title:"TizenTube Cobalt Güncelleyici",menuSubtitle:"TizenTube Cobalt güncellemelerini yönetin",versionSubtitle:"Geçerli sürüm: {{version}}",options:{checkForUpdates:"Güncellemeleri kontrol et",checkForUpdatesOnStartup:"Açılışta güncellemeleri kontrol et"},updateAvailable:{title:"Güncelleme Mevcut",subtitle:"TizenTube Cobalt'in yeni bir sürümü mevcut: {{latestVersion}}, şu anki sürüm: {{currentVersion}}"},releas
+--- checkForUpdates @112348
+ubtitle:"TizenTube Cobalt güncellemelerini yönetin",versionSubtitle:"Geçerli sürüm: {{version}}",options:{checkForUpdates:"Güncellemeleri kontrol et",checkForUpdatesOnStartup:"Açılışta güncellemeleri kontrol et"},updateAvailable:{title:"Güncelleme Mevcut",subtitle:"TizenTube Cobalt'in yeni bir sürümü mevcut: {{latestVersion}}, şu anki sürüm: {{currentVersion}}"},releaseDate:"Yayın Tarihi: {{date}}",updateNow:{ti
+--- checkForUpdates @121047
+"Trình cập nhật TizenTube Cobalt",menuSubtitle:"Quản lý các bản cập nhật TizenTube Cobalt",versionSubtitle:"Phiên bản hiện tại: {{version}}",options:{checkForUpdates:"Kiểm tra cập nhật",checkForUpdatesOnStartup:"Kiểm tra cập nhật khi khởi động"},updateAvailable:{title:"Có bản cập nhất mới",subtitle:"Có một phiên bản mới của TizenTube Cobalt là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"},releaseDat
+--- checkForUpdates @121083
+nuSubtitle:"Quản lý các bản cập nhật TizenTube Cobalt",versionSubtitle:"Phiên bản hiện tại: {{version}}",options:{checkForUpdates:"Kiểm tra cập nhật",checkForUpdatesOnStartup:"Kiểm tra cập nhật khi khởi động"},updateAvailable:{title:"Có bản cập nhất mới",subtitle:"Có một phiên bản mới của TizenTube Cobalt là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"},releaseDate:"Ra mắt vào ngày: {{date}}",update
+--- checkForUpdates @130153
+,updater:{title:"TizenTube Cobalt Updater",menuSubtitle:"TizenTube Cobalt Updates verwalten",versionSubtitle:"Aktuelle Version: {{version}}",options:{checkForUpdates:"Nach Updates suchen",checkForUpdatesOnStartup:"Beim Start nach Updates suchen"},updateAvailable:{title:"Update verfügbar",subtitle:"Eine neue Version von TizenTube Cobalt ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"},releaseDa
+--- checkForUpdates @130191
+ter",menuSubtitle:"TizenTube Cobalt Updates verwalten",versionSubtitle:"Aktuelle Version: {{version}}",options:{checkForUpdates:"Nach Updates suchen",checkForUpdatesOnStartup:"Beim Start nach Updates suchen"},updateAvailable:{title:"Update verfügbar",subtitle:"Eine neue Version von TizenTube Cobalt ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"},releaseDate:"Veröffentlichungsdatum: {{date}}",
+--- h5vcc.tizentube. @1559
+firmwareVersion:"NS6294",brand:"Amazon",model:"AFTMM"}];if(document.querySelector(".content-container")&&window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetUserAgent){var n=localStorage.getItem("userAgent");n&&(window.h5vcc.tizentube.SetUserAgent(n),location.reload());var a=i[Math.floor(Math.random()*i.length)],o=`Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/25.lts.30.1034958-gold (unlike Geck
+--- h5vcc.tizentube. @1640
+(".content-container")&&window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetUserAgent){var n=localStorage.getItem("userAgent");n&&(window.h5vcc.tizentube.SetUserAgent(n),location.reload());var a=i[Math.floor(Math.random()*i.length)],o=`Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/25.lts.30.1034958-gold (unlike Gecko) v8/8.8.278.17-jit ${t.rasterizer} Starboard/15, ${t.manufacturer}_${t.deviceTy
+--- h5vcc.tizentube. @2072
+odel}_${t.modelYear}/${t.firmwareVersion} (${t.brand}, ${t.model}) com.google.android.youtube.tv/5.30.301`;localStorage.setItem("userAgent",o),window.h5vcc.tizentube.SetUserAgent(o),location.reload()}function r(e,t){(null==t||t>e.length)&&(t=e.length);for(var i=0,n=Array(t);i<t;i++)n[i]=e[i];return n}function s(e){if(Array.isArray(e))return e}function l(e,t,i){if("function"==typeof e?e===t:e.has(t))return argumen
+--- h5vcc.tizentube. @388482
+a("settings.options.videoPlayer.options.codecAny"):e.toUpperCase(),key:"preferredVideoCodec",value:e}))},window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afrPauseDu
+--- h5vcc.tizentube. @388662
+name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afrPauseDuration.title"),icon:"TIMER",value:null,menuId:"tt-auto-frame-rate-pause-duration",menuHeader:{title:ga("settings.options.videoPlayer.options.afrPauseDuration.title"),subtitle:ga("s
+--- h5vcc.tizentube. @396523
+.options.updater.title"),subtitle:ga("settings.options.updater.menuSubtitle")},subtitle:ga("settings.options.updater.versionSubtitle",{version:window.h5vcc.tizentube.GetVersion()}),options:[Ha({title:ga("settings.options.updater.options.checkForUpdates")},{icon:"SYSTEM_UPDATE"},[{customAction:{action:"CHECK_FOR_UPDATES"}}]),{name:ga("settings.options.updater.options.checkForUpdatesOnStartup"),icon:"SYSTEM_UPDATE"
+--- h5vcc.tizentube. @398824
+{customAction:{action:"SET_PLAYER_SPEED",parameters:"1.0001"}}])),ja(ga("player.playbackSpeed.title"),Wa(n,t),"tt-speed")}function ro(e){var t=window.h5vcc.tizentube.GetVersion(),i=Math.floor(Date.now()/1e3);fetch("https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest").then(e=>{if(!e.ok)throw new Error("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=
+--- h5vcc.tizentube. @399139
+ror("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArchitecture&&(a=window.h5vcc.tizentube.GetArchitecture()),o=a?"arm64-v8a"===a?n.assets.find(e=>e.name.includes("arm64.apk")).browser_download_url:n.assets.find(e=>e.name.includes("arm.apk")).browser_download_url:n.assets[0].browser_download_url,r
+--- h5vcc.tizentube. @399182
+.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArchitecture&&(a=window.h5vcc.tizentube.GetArchitecture()),o=a?"arm64-v8a"===a?n.assets.find(e=>e.name.includes("arm64.apk")).browser_download_url:n.assets.find(e=>e.name.includes("arm.apk")).browser_download_url:n.assets[0].browser_download_url,r!==t){console.info(`New version available: 
+--- h5vcc.tizentube. @407543
+GS_SHOW":no();break;case"TT_SPEED_SETTINGS_SHOW":oo();break;case"UPDATE_REMIND_LATER":Ia("dontCheckUpdateUntil",t);break;case"UPDATE_DOWNLOAD":window.h5vcc.tizentube.InstallAppFromURL(t),Va(ga("settings.options.updater.downloading.title"),ga("settings.options.updater.downloading.subtitle"));break;case"SET_PLAYER_SPEED":var n=Number(t);document.querySelector("video").playbackRate=n;break;case"ENTER_MP":!function()
+--- h5vcc.tizentube. @408747
+oadVideo(Fa.loadedPlaybackConfig)},1e3)}})});a.observe(i,{attributes:!0}),po({signalAction:{signal:"HISTORY_BACK"}})}}();break;case"ENTER_PIP":window.h5vcc.tizentube.EnterPIP();break;case"SHOW_TOAST":Va("TizenTube",t);break;case"ADD_TO_QUEUE":window.queuedVideos.videos.push(t),Va("TizenTube",ga("toasts.videoAddedToQueue"));break;case"CLEAR_QUEUE":window.queuedVideos.videos=[],Va("TizenTube",ga("toasts.videoQueueC
+--- h5vcc.tizentube. @476617
+s.splice(3,0,Ha({title:ga("player.screenOff")},{icon:"EYE_OFF"},[{customAction:{action:"SCREEN_OFF"}}])),window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.HasSystemFeature&&window.h5vcc.tizentube.HasSystemFeature("android.software.picture_in_picture")&&i.openPopupAction.popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel.overlayPanelRenderer.content.overlayPanelItemListRenderer.ite
+--- h5vcc. @1535
+el:"mt8695",modelYear:0,firmwareVersion:"NS6294",brand:"Amazon",model:"AFTMM"}];if(document.querySelector(".content-container")&&window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetUserAgent){var n=localStorage.getItem("userAgent");n&&(window.h5vcc.tizentube.SetUserAgent(n),location.reload());var a=i[Math.floor(Math.random()*i.length)],o=`Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/2
+--- h5vcc. @1559
+firmwareVersion:"NS6294",brand:"Amazon",model:"AFTMM"}];if(document.querySelector(".content-container")&&window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetUserAgent){var n=localStorage.getItem("userAgent");n&&(window.h5vcc.tizentube.SetUserAgent(n),location.reload());var a=i[Math.floor(Math.random()*i.length)],o=`Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/25.lts.30.1034958-gold (u
+--- h5vcc. @1640
+(".content-container")&&window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetUserAgent){var n=localStorage.getItem("userAgent");n&&(window.h5vcc.tizentube.SetUserAgent(n),location.reload());var a=i[Math.floor(Math.random()*i.length)],o=`Mozilla/5.0 (${(t=a).architecture}; ${t.os}) Cobalt/25.lts.30.1034958-gold (unlike Gecko) v8/8.8.278.17-jit ${t.rasterizer} Starboard/15, ${t.manufacturer}_${
+--- h5vcc. @2072
+odel}_${t.modelYear}/${t.firmwareVersion} (${t.brand}, ${t.model}) com.google.android.youtube.tv/5.30.301`;localStorage.setItem("userAgent",o),window.h5vcc.tizentube.SetUserAgent(o),location.reload()}function r(e,t){(null==t||t>e.length)&&(t=e.length);for(var i=0,n=Array(t);i<t;i++)n[i]=e[i];return n}function s(e){if(Array.isArray(e))return e}function l(e,t,i){if("function"==typeof e?e===t:e.has(t))retu
+--- h5vcc. @388458
+ap(e=>({name:"any"===e?ga("settings.options.videoPlayer.options.codecAny"):e.toUpperCase(),key:"preferredVideoCodec",value:e}))},window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.opti
+--- h5vcc. @388482
+a("settings.options.videoPlayer.options.codecAny"):e.toUpperCase(),key:"preferredVideoCodec",value:e}))},window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.
+--- h5vcc. @388638
+tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afrPauseDuration.title"),icon:"TIMER",value:null,menuId:"tt-auto-frame-rate-pause-duration",menuHeader:{title:ga("settings.options.videoPlayer.options.afrPa
+--- h5vcc. @388662
+name:ga("settings.options.videoPlayer.options.afr"),icon:"SLOW_MOTION_VIDEO",value:"autoFrameRate"}:null,window.h5vcc&&window.h5vcc.tizentube&&window.h5vcc.tizentube.SetFrameRate?{name:ga("settings.options.videoPlayer.options.afrPauseDuration.title"),icon:"TIMER",value:null,menuId:"tt-auto-frame-rate-pause-duration",menuHeader:{title:ga("settings.options.videoPlayer.options.afrPauseDuration.title"),subt
+--- h5vcc. @396252
+n:null},{name:ga("settings.options.uiSettings.options.enableShrinkingThumbnails"),value:"enableShrinkingThumbnails",icon:null}]},window.h5vcc&&window.h5vcc.tizentube?{name:ga("settings.options.updater.title"),icon:"SYSTEM_UPDATE",value:null,menuHeader:{title:ga("settings.options.updater.title"),subtitle:ga("settings.options.updater.menuSubtitle")},subtitle:ga("settings.options.updater.versionSubtitle",{
+--- h5vcc. @396523
+.options.updater.title"),subtitle:ga("settings.options.updater.menuSubtitle")},subtitle:ga("settings.options.updater.versionSubtitle",{version:window.h5vcc.tizentube.GetVersion()}),options:[Ha({title:ga("settings.options.updater.options.checkForUpdates")},{icon:"SYSTEM_UPDATE"},[{customAction:{action:"CHECK_FOR_UPDATES"}}]),{name:ga("settings.options.updater.options.checkForUpdatesOnStartup"),icon:"SYST
+--- h5vcc. @398824
+{customAction:{action:"SET_PLAYER_SPEED",parameters:"1.0001"}}])),ja(ga("player.playbackSpeed.title"),Wa(n,t),"tt-speed")}function ro(e){var t=window.h5vcc.tizentube.GetVersion(),i=Math.floor(Date.now()/1e3);fetch("https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest").then(e=>{if(!e.ok)throw new Error("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace(
+--- h5vcc. @399139
+ror("Network response was not ok");return e.json()}).then(n=>{var a,o,r=n.tag_name.replace("v",""),s=new Date(n.published_at).getTime()/1e3;if(window.h5vcc.tizentube.GetArchitecture&&(a=window.h5vcc.tizentube.GetArchitecture()),o=a?"arm64-v8a"===a?n.assets.find(e=>e.name.includes("arm64.apk")).browser_download_url:n.assets.find(e=>e.name.includes("arm.apk")).browser_download_url:n.assets[0].browser_down
