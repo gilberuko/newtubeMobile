@@ -1,0 +1,83 @@
+size 480592
+== URLs
+https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=
+https://dearrow.ajay.app/
+https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE
+https://github.com/sponsors/reisxd
+https://github.com/webosbrew/youtube-webos/commit/4fbe38a18df31ddd62b6cf15f141dd58e1d1a71d
+https://github.com/zloirock/core-js
+https://github.com/zloirock/core-js/blob/v3.46.0/LICENSE
+https://i.ytimg.com/vi/
+https://locize.com
+https://sponsor.ajay.app
+https://sponsor.ajay.app/
+https://sponsor.ajay.app/api/branding?videoID=
+https://sponsor.ajay.app/api/skipSegments/
+https://www.buymeacoffee.com/reisxd
+https://www.gstatic.com/ytlr/img/parent_code.png
+https://www.i18next.com/translation-function/formatting
+== literales RTX / login
+%c[TizenTube Subtitle Localization] Added "Tizen Languages" section
+%c[TizenTube Subtitle Localization] Adding "Tizen Languages" section with ${p.length} additional languages
+%c[TizenTube Subtitle Localization] Adding user's local language: ${u.name} (${u.code})
+%c[TizenTube Subtitle Localization] All languages already present in menu
+%c[TizenTube Subtitle Localization] User's language ${u.name} already exists in menu
+Actualizador de Youtube Cobalt
+Actualizator Youtube Cobalt
+Administrar actualizaciones de Youtube Cobalt
+Administrér Youtube Cobalt-opdateringer
+Aggiorna Youtube Cobalt
+Atualizador do Youtube Cobalt
+For a premium experience (v 1.0.8) ❤️ [rv4]
+Gerenciar Atualizações do Youtube Cobalt
+Gerir atualizações do Youtube Cobalt
+Gestionar actualizaciones de Youtube Cobalt
+Gestionează actualizările Youtube Cobalt
+Gestisci gli aggiornamenti di Youtube Cobalt
+Gérer les mises à jour Youtube Cobalt
+Hallitse Youtube Cobaltin päivityksiä
+Kelola pembaruan Youtube Cobalt
+Manage Youtube Cobalt updates
+Mise à jour de Youtube Cobalt
+Mostra Promemoria Login Ospite
+Mostrar Lembrete de Login para Convidados
+Pembaruan Youtube Cobalt
+Pārvaldīt Youtube Cobalt atjauninājumus
+Quản lý các bản cập nhật Youtube Cobalt
+TizenTube
+TizenTube Settings
+TizenTube Subtitle Localization: Already patched.
+TizenTube Subtitle Localization: Could not determine user country code
+TizenTube Subtitle Localization: Could not find resolveCommand instance.
+TizenTube Subtitle Localization: Could not infer language for country
+TizenTube Subtitle Localization: Error getting country code:
+TizenTube Subtitle Localization: Module loaded, waiting for YouTube TV...
+TizenTube Subtitle Localization: No language mapping found for country code: ${l}
+TizenTube Subtitle Localization: Patch successful!
+TizenTube Update
+Trình cập nhật Youtube Cobalt
+Upravljajte Youtube Cobalt ažuriranjima
+Valdykite „Youtube Cobalt“ naujinimus
+Vis Gæstelogin-påmindelse
+Youtube Cobalt -päivittäjä
+Youtube Cobalt Güncelleyici
+Youtube Cobalt Updater
+Youtube Cobalt Updates verwalten
+Youtube Cobalt atjauninātājs
+Youtube Cobalt ažuriranje
+Youtube Cobalt chu'ghach
+Youtube Cobalt frissítések kezelése
+Youtube Cobalt frissítő
+Youtube Cobalt güncellemelerini yönetin
+tizentube_category
+tizentube_open_action
+Керування оновленнями Youtube Cobalt
+Обновление Youtube Cobalt
+Оновлення Youtube Cobalt
+Управление обновлениями Youtube Cobalt
+„Youtube Cobalt“ naujinimo įrankis
+== h5vcc
+h5vcc.tizentube
+h5vcc.tizentube.InstallAppFromURL
+h5vcc.tizentube.SetFrameRate
+h5vcc.tizentube.SetUserAgent

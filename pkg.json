@@ -1,0 +1,35 @@
+{
+  "name": "@00sanoj00/rtxtube",
+  "version": "1.3.3",
+  "description": "RTXtube is an ad-free and sponsor-free solution for your favourite streaming website on your Tizen (Samsung) TVs.",
+  "main": "dist/userScript.js",
+  "author": "Reis Can",
+  "contributors": [
+    "00sanoj00"
+  ],
+  "license": "GPL-3.0-only",
+  "packageType": "mods",
+  "websiteURL": "https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube",
+  "serviceFile": "dist/service.js",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/00sanoj00/tubejs"
+  },
+  "keywords": [
+    "tizen",
+    "youtube",
+    "rtxtube",
+    "tv",
+    "streaming"
+  ]
+}

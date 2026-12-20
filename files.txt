@@ -1,0 +1,95 @@
+package:
+total 68
+drwxr-xr-x 5 runner runner  4096 Dec 20 18:05 .
+drwxr-xr-x 3 runner runner  4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner    66 Oct 26  1985 .gitattributes
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 .github
+-rw-r--r-- 1 runner runner 35129 Oct 26  1985 LICENSE
+-rw-r--r-- 1 runner runner   513 Oct 26  1985 README.md
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 dist
+-rw-r--r-- 1 runner runner   854 Oct 26  1985 package.json
+drwxr-xr-x 4 runner runner  4096 Dec 20 18:05 rv1
+
+package/.github:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner 4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner   16 Oct 26  1985 FUNDING.yml
+
+package/dist:
+total 1748
+drwxr-xr-x 2 runner runner    4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner    4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner 1284519 Oct 26  1985 service.js
+-rw-r--r-- 1 runner runner  492464 Oct 26  1985 userScript.js
+
+package/rv1:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner 4096 Dec 20 18:05 ..
+drwxr-xr-x 5 runner runner 4096 Dec 20 18:05 mods_rv1
+drwxr-xr-x 2 runner runner 4096 Dec 20 18:05 service_rv1
+
+package/rv1/mods_rv1:
+total 224
+drwxr-xr-x 5 runner runner  4096 Dec 20 18:05 .
+drwxr-xr-x 4 runner runner  4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner  2931 Oct 26  1985 config.js
+-rw-r--r-- 1 runner runner  2081 Oct 26  1985 domrect-polyfill.js
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 features
+-rw-r--r-- 1 runner runner 94314 Oct 26  1985 package-lock.json
+-rw-r--r-- 1 runner runner   897 Oct 26  1985 package.json
+-rw-r--r-- 1 runner runner  8201 Oct 26  1985 resolveCommand.js
+-rw-r--r-- 1 runner runner   964 Oct 26  1985 rollup.config.js
+-rw-r--r-- 1 runner runner 72065 Oct 26  1985 spatial-navigation-polyfill.js
+-rw-r--r-- 1 runner runner  3462 Oct 26  1985 tiny-sha256.js
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 ui
+-rw-r--r-- 1 runner runner   901 Oct 26  1985 userScript.js
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 utils
+
+package/rv1/mods_rv1/features:
+total 96
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner  4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner 14099 Oct 26  1985 adblock.js
+-rw-r--r-- 1 runner runner  1734 Oct 26  1985 autoFrameRate.js
+-rw-r--r-- 1 runner runner   694 Oct 26  1985 enableFeatures.js
+-rw-r--r-- 1 runner runner 14647 Oct 26  1985 moreSubtitles.js
+-rw-r--r-- 1 runner runner  8510 Oct 26  1985 pictureInPicture.js
+-rw-r--r-- 1 runner runner  2870 Oct 26  1985 preferredVideoQuality.js
+-rw-r--r-- 1 runner runner 13445 Oct 26  1985 sponsorblock.js
+-rw-r--r-- 1 runner runner  4838 Oct 26  1985 updater.js
+-rw-r--r-- 1 runner runner  2425 Oct 26  1985 userAgentSpoofing.js
+-rw-r--r-- 1 runner runner  2494 Oct 26  1985 videoQueuing.js
+
+package/rv1/mods_rv1/ui:
+total 108
+drwxr-xr-x 2 runner runner  4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner  4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner  5282 Oct 26  1985 chapters.js
+-rw-r--r-- 1 runner runner  1744 Oct 26  1985 customCommandExecution.js
+-rw-r--r-- 1 runner runner  1202 Oct 26  1985 customGuideAction.js
+-rw-r--r-- 1 runner runner  6624 Oct 26  1985 customUI.js
+-rw-r--r-- 1 runner runner   723 Oct 26  1985 customYTSettings.js
+-rw-r--r-- 1 runner runner  2326 Oct 26  1985 disableWhosWatching.js
+-rw-r--r-- 1 runner runner 35402 Oct 26  1985 settings.js
+-rw-r--r-- 1 runner runner  3697 Oct 26  1985 speedUI.js
+-rw-r--r-- 1 runner runner   616 Oct 26  1985 theme.js
+-rw-r--r-- 1 runner runner  3013 Oct 26  1985 ui.css
+-rw-r--r-- 1 runner runner  7769 Oct 26  1985 ui.js
+-rw-r--r-- 1 runner runner 11994 Oct 26  1985 ytUI.js
+
+package/rv1/mods_rv1/utils:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 20 18:05 .
+drwxr-xr-x 5 runner runner 4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner 2480 Oct 26  1985 ASTParser.js
+
+package/rv1/service_rv1:
+total 180
+drwxr-xr-x 2 runner runner   4096 Dec 20 18:05 .
+drwxr-xr-x 4 runner runner   4096 Dec 20 18:05 ..
+-rw-r--r-- 1 runner runner 161220 Oct 26  1985 package-lock.json
+-rw-r--r-- 1 runner runner    677 Oct 26  1985 package.json
+-rw-r--r-- 1 runner runner   1534 Oct 26  1985 rollup.config.js
+-rw-r--r-- 1 runner runner   3568 Oct 26  1985 service.js
