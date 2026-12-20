@@ -45,14 +45,16 @@ jobs:
         working-directory: roku/playlet-lib
         run: |
           node ../tools/rm.js ../build/playlet-lib
-          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc
+          set -o pipefail
+          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc 2>&1 | tee "$GITHUB_WORKSPACE/lib-build.log"
           node ../tools/mkdir.js ../playlet-app/src/lib
           node ../tools/cp.js ../dist/playlet-lib.zip ../playlet-app/src/lib/playlet-lib.zip
       - name: Compilar la app
         working-directory: roku/playlet-app
         run: |
           node ../tools/rm.js ../build/playlet-app
-          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc
+          set -o pipefail
+          npx bsc --create-package --sourceMap=false --lintConfig ../config/bslint.jsonc 2>&1 | tee "$GITHUB_WORKSPACE/app-build.log"
       - name: Revisar paquete
         run: |
           set -euo pipefail
@@ -61,6 +63,17 @@ jobs:
           unzip -l ../OTTMTY-TUBE-Roku.zip | grep -E "lib/playlet-lib.zip|components/LoginScreen|components/PanelLoginTask"
           ! unzip -p ../OTTMTY-TUBE-Roku.zip manifest | grep -i "^title=Playlet"
           ls -la ../OTTMTY-TUBE-Roku.zip
+      - name: Guardar registro de compilación (rama roku-logs)
+        if: always() && github.ref != 'refs/heads/main'
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/logs
+          cp -f lib-build.log app-build.log /tmp/logs/ 2>/dev/null || true
+          cd /tmp/logs
+          git init -q -b roku-logs
+          git -c user.name=github-actions -c user.email=actions@github.com add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "registro de compilación"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" roku-logs
       - uses: actions/upload-artifact@v4
         with:
           name: OTTMTY-TUBE-Roku
