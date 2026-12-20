@@ -59,7 +59,7 @@ jobs:
 
       - name: Datos de versión
         run: |
-          echo "VCODE=$((3000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VCODE=$((3500 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
           echo "VNAME=32.72.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
 
       - name: Cambiar nombre, paquete, icono, dirección del script
