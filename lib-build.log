@@ -1,0 +1,29 @@
+[[90m01:42:55:423 PM[39m] Using config file: "/home/runner/work/newtubeMobile/newtubeMobile/roku/playlet-lib/bsconfig.json"
+[[90m01:42:57:000 PM[39m] Loading 14 plugins for cwd "/home/runner/work/newtubeMobile/newtubeMobile/roku/playlet-lib" [
+  '@rokucommunity/bslint',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/jobsystem-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/manifest-edit-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/odc-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/component-includes-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/bindings-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/oninit-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/json-yaml-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/validation-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/logger-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/web-server-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/locale-validation-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/proto-gen-plugin.ts',
+  '/home/runner/work/newtubeMobile/newtubeMobile/roku/tools/bs-plugins/critical-exit-guard-plugin.ts'
+]
+[[90m01:42:57:000 PM[39m] Setting bs_const DEBUG to false
+[[90m01:42:57:001 PM[39m] Setting bs_const TEST_MODE to false
+[[90m01:42:57:033 PM[39m] Parsing files
+[[90m01:42:57:735 PM[39m] Parsing files finished. ([34m701.339ms[39m)
+[[90m01:42:57:736 PM[39m] Validating project
+[[90m01:42:58:713 PM[39m] Validating project finished. ([34m977.432ms[39m)
+[[90m01:42:58:785 PM[39m] Copying to staging directory
+[[90m01:42:58:806 PM[39m] Copying to staging directory finished. ([34m20.890ms[39m)
+[[90m01:42:58:825 PM[39m] Transpiling
+[[90m01:42:59:408 PM[39m] Transpiling finished. ([34m582.702ms[39m)
+[[90m01:42:59:409 PM[39m] Creating package at /home/runner/work/newtubeMobile/newtubeMobile/roku/dist/playlet-lib.zip
+[[90m01:42:59:552 PM[39m] Creating package at /home/runner/work/newtubeMobile/newtubeMobile/roku/dist/playlet-lib.zip finished. ([34m142.874ms[39m)
