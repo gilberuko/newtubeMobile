@@ -19,6 +19,7 @@ namespace Locale
         Activate = "Activate"
         InUse = "In Use"
         Login = "Login"
+        LinkYouTubeAccount = "Tap here to link your YouTube account"
         Logout = "Logout"
         Close = "Close"
         exit = "Exit"

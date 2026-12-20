@@ -1244,5 +1244,173 @@
         <source>Rewind live TV</source>
         <translation>Retroceder TV en vivo</translation>
     </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Recomendados</translation>
+    </message>
+    <message>
+        <source>Session expired</source>
+        <translation>Sesión vencida</translation>
+    </message>
+    <message>
+        <source>The session has expired. Please sign in again with this profile, or switch to another profile.</source>
+        <translation>La sesión venció. Vuelve a iniciar sesión con este perfil o cambia a otro perfil.</translation>
+    </message>
+    <message>
+        <source>The session has expired.</source>
+        <translation>La sesión venció.</translation>
+    </message>
+    <message>
+        <source>Please sign in again with this profile, or switch to another profile.</source>
+        <translation>Vuelve a iniciar sesión con este perfil o cambia a otro perfil.</translation>
+    </message>
+    <message>
+        <source>Backend changed</source>
+        <translation>Servidor cambiado</translation>
+    </message>
+    <message>
+        <source>Backend changed to OTTMTY-TUBE, because no Invidious instance is set.</source>
+        <translation>Se cambió al servidor integrado de OTTMTY-TUBE porque no hay una instancia de Invidious configurada.</translation>
+    </message>
+    <message>
+        <source>Select a service to login</source>
+        <translation>Elige un servicio para iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Login to YouTube</source>
+        <translation>Ligar cuenta de YouTube</translation>
+    </message>
+    <message>
+        <source>Open the link %1 and enter the following code:</source>
+        <translation>Abre el enlace %1 e ingresa el siguiente código:</translation>
+    </message>
+    <message>
+        <source>Disclaimer</source>
+        <translation>Aviso</translation>
+    </message>
+    <message>
+        <source>OTTMTY-TUBE is a third-party app and is not affiliated with, endorsed by, or sponsored by YouTube or Google. All trademarks and registered trademarks mentioned are the property of their respective owners and are used only for identification purposes.</source>
+        <translation>OTTMTY-TUBE es una app de terceros y no está afiliada, respaldada ni patrocinada por YouTube ni Google. Todas las marcas y marcas registradas mencionadas son propiedad de sus respectivos dueños y se usan solo para fines de identificación.</translation>
+    </message>
+    <message>
+        <source>By using OTTMTY-TUBE and signing in with your YouTube account, you acknowledge that you do so at your own risk. The developers of OTTMTY-TUBE are not liable for any harm, including but not limited to data loss, account suspension or ban, hacking, or loss of content.</source>
+        <translation>Al usar OTTMTY-TUBE e iniciar sesión con tu cuenta de YouTube, aceptas que lo haces bajo tu propio riesgo. Los desarrolladores de OTTMTY-TUBE no son responsables de ningún daño, incluidos, entre otros, la pérdida de datos, la suspensión o bloqueo de la cuenta, el hackeo o la pérdida de contenido.</translation>
+    </message>
+    <message>
+        <source>Use responsibly, especially if your YouTube account is tied to business or monetization.</source>
+        <translation>Úsalo con responsabilidad, sobre todo si tu cuenta de YouTube está ligada a un negocio o a monetización.</translation>
+    </message>
+    <message>
+        <source>Who's watching?</source>
+        <translation>¿Quién está viendo?</translation>
+    </message>
+    <message>
+        <source>No valid accounts found for YouTube login.</source>
+        <translation>No se encontraron cuentas válidas para ligar con YouTube.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Disable auto-dubbed audio</source>
+        <translation>Desactivar audio doblado automático</translation>
+    </message>
+    <message>
+        <source>Remove AI-generated dubbed audio tracks.</source>
+        <translation>Quitar las pistas de audio dobladas con IA.</translation>
+    </message>
+    <message>
+        <source>Backend</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>Backend preferences</source>
+        <translation>Preferencias del servidor</translation>
+    </message>
+    <message>
+        <source>Selected backend</source>
+        <translation>Servidor seleccionado</translation>
+    </message>
+    <message>
+        <source>The backend used for browsing and playing videos.</source>
+        <translation>El servidor que se usa para explorar y reproducir videos.</translation>
+    </message>
+    <message>
+        <source>Content Feed</source>
+        <translation>Contenido</translation>
+    </message>
+    <message>
+        <source>Feed preferences</source>
+        <translation>Preferencias del contenido</translation>
+    </message>
+    <message>
+        <source>Disable Shorts</source>
+        <translation>Desactivar Shorts</translation>
+    </message>
+    <message>
+        <source>Disable short videos.</source>
+        <translation>Desactivar los videos cortos.</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Categorías</translation>
+    </message>
+    <message>
+        <source>Configure which segments to skip</source>
+        <translation>Configura qué segmentos omitir</translation>
+    </message>
+    <message>
+        <source>Select option for %1</source>
+        <translation>Elige una opción para %1</translation>
+    </message>
+    <message>
+        <source>Clear PoTokens</source>
+        <translation>Borrar PoTokens</translation>
+    </message>
+    <message>
+        <source>Clear all stored PoTokens.</source>
+        <translation>Borrar todos los PoTokens guardados.</translation>
+    </message>
+    <message>
+        <source>PoTokens cleared.</source>
+        <translation>PoTokens borrados.</translation>
+    </message>
+    <message>
+        <source>Enable Diagnostics</source>
+        <translation>Activar diagnósticos</translation>
+    </message>
+    <message>
+        <source>Help improve OTTMTY-TUBE by enabling diagnostics. This will send anonymous diagnotics data to the developer.</source>
+        <translation>Ayuda a mejorar OTTMTY-TUBE activando los diagnósticos. Esto enviará datos anónimos de diagnóstico al desarrollador.</translation>
+    </message>
+    <message>
+        <source>Press OK to skip</source>
+        <translation>Presiona OK para omitir</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Auto Skip</source>
+        <translation>Omitir automáticamente</translation>
+    </message>
+    <message>
+        <source>Manual Skip</source>
+        <translation>Omitir manualmente</translation>
+    </message>
+    <message>
+        <source>Show in Seekbar</source>
+        <translation>Mostrar en la barra de progreso</translation>
+    </message>
+    <message>
+        <source>Open in YouTube</source>
+        <translation>Abrir en YouTube</translation>
+    </message>
+    <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Toca aquí para ligar tu cuenta de YouTube</translation>
+    </message>
 </context>
 </TS>

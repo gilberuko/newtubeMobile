@@ -1228,5 +1228,9 @@
         <source>Select keyboard language</source>
         <translation>Sélectionner la langue du clavier</translation>
     </message>
+    <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Tap here to link your YouTube account</translation>
+    </message>
 </context>
 </TS>

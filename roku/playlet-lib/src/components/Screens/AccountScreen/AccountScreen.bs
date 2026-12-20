@@ -68,20 +68,15 @@ function ShowAccount() as void
         accountType = "Demo"
     end if
 
-    titles = [
-        "Usuario: " + session.user
-        "Tipo de cuenta: " + accountType
-        "Vence: " + expiresText
-        "Cerrar sesión"
-    ]
+    m.top.findNode("userValue").text = session.user
+    m.top.findNode("typeValue").text = accountType
+    m.top.findNode("expiresValue").text = expiresText
 
     while m.content.getChildCount() > 0
         m.content.removeChildIndex(0)
     end while
-    for each title in titles
-        node = m.content.createChild("ContentNode")
-        node.title = title
-    end for
+    node = m.content.createChild("ContentNode")
+    node.title = "Cerrar sesión"
 end function
 
 function FormatDate(seconds as integer) as string

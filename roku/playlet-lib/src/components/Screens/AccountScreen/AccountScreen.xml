@@ -3,11 +3,45 @@
         <field id="navBar" type="node" bind="/NavBar" />
     </interface>
     <children>
+        <Label
+            id="screenTitle"
+            text="Mi cuenta"
+            width="1000"
+            color="#FFFFFFFF"
+            translation="[130,60]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+        </Label>
+        <Rectangle width="1020" height="320" color="#34343CFF" translation="[130,140]" />
+        <Label id="userCaption" text="Usuario" color="#C8C8D0FF" translation="[170,155]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+        </Label>
+        <Label id="userValue" width="940" color="#FFFFFFFF" translation="[170,185]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="42" />
+        </Label>
+        <Label id="typeCaption" text="Tipo de cuenta" color="#C8C8D0FF" translation="[170,265]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+        </Label>
+        <Label id="typeValue" width="940" color="#FFFFFFFF" translation="[170,295]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="42" />
+        </Label>
+        <Label id="expiresCaption" text="Vence" color="#C8C8D0FF" translation="[170,375]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+        </Label>
+        <Label id="expiresValue" width="940" color="#FFFFFFFF" translation="[170,405]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="42" />
+        </Label>
+        <Rectangle width="460" height="80" color="#8E2724FF" translation="[130,500]" />
         <LabelList
             id="AccountList"
-            translation="[130,92]"
-            itemSize="[1020,56]"
-            font="font:SmallestBoldSystemFont">
+            translation="[130,500]"
+            itemSize="[460,80]"
+            numRows="1"
+            textHorizAlign="center"
+            focusBitmapUri="pkg:/images/ottmty-focus.png"
+            focusFootprintBitmapUri="pkg:/images/ottmty-footprint.png"
+            font="font:LargeBoldSystemFont"
+            color="#FFFFFFFF"
+            focusedColor="#FFFFFFFF">
             <ContentNode id="AccountListContent" role="content" />
         </LabelList>
     </children>

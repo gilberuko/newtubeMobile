@@ -263,7 +263,7 @@ function HandleFeedLoadErrorDialog(error as object, isCancelled as boolean, rowL
     end if
     DialogUtils.ShowDialogEx({
         message: error
-        title: "Failed to load feed"
+        title: "No se pudo cargar el contenido"
         large: true
     })
 end function

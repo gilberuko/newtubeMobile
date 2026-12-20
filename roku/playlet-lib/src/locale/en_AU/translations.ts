@@ -4,5 +4,9 @@
     <defaultcodec>UTF-8</defaultcodec>
     <context>
         <name>default</name>
-    </context>
+        <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Tap here to link your YouTube account</translation>
+    </message>
+</context>
 </TS>

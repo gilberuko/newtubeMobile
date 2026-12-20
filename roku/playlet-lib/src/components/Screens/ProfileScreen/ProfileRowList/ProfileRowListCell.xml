@@ -78,9 +78,12 @@
             </Poster>
             <Label
                 id="UsernameLabel"
-                width="300"
+                width="360"
+                height="110"
+                wrap="true"
+                maxLines="3"
                 horizAlign="center"
-                translation="[-50,250]">
+                translation="[-80,250]">
             </Label>
             <Label
                 id="ServerLabel"

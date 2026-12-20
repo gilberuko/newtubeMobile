@@ -12,5 +12,9 @@
             <source>Rewind live TV</source>
             <translation>Riavvolgi la TV in diretta</translation>
         </message>
-    </context>
+        <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Tap here to link your YouTube account</translation>
+    </message>
+</context>
 </TS>

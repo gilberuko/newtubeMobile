@@ -11,34 +11,42 @@
         <Poster
             id="logo"
             uri="pkg:/images/login-logo.png"
-            width="150"
-            height="150"
-            translation="[565,50]" />
+            width="130"
+            height="130"
+            translation="[575,28]" />
         <Label
             id="title"
             text="Iniciar sesión"
             width="1280"
             horizAlign="center"
-            color="#EBEBEBFF"
-            translation="[0,225]">
-            <Font role="font" uri="font:BoldSystemFontFile" size="40" />
+            color="#FFFFFFFF"
+            translation="[0,170]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="52" />
         </Label>
         <Label
             id="subtitle"
             text="Entra con tu usuario y contraseña de OTTMTY"
             width="1280"
             horizAlign="center"
-            color="#AAAAAAFF"
-            translation="[0,285]">
-            <Font role="font" uri="font:SystemFontFile" size="24" />
+            color="#C8C8D0FF"
+            translation="[0,238]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="28" />
         </Label>
+        <Rectangle width="640" height="76" color="#34343CFF" translation="[320,320]" />
+        <Rectangle width="640" height="76" color="#34343CFF" translation="[320,410]" />
+        <Rectangle width="640" height="76" color="#8E2724FF" translation="[320,500]" />
         <LabelList
             id="fields"
-            translation="[370,345]"
-            itemSize="[540,56]"
+            translation="[320,320]"
+            itemSize="[640,76]"
+            itemSpacing="[0,14]"
             numRows="3"
-            color="#EBEBEBFF"
-            focusedColor="#EBEBEBFF">
+            textHorizAlign="center"
+            focusBitmapUri="pkg:/images/ottmty-focus.png"
+            focusFootprintBitmapUri="pkg:/images/ottmty-footprint.png"
+            font="font:LargeBoldSystemFont"
+            color="#FFFFFFFF"
+            focusedColor="#FFFFFFFF">
             <ContentNode id="fieldsContent" role="content" />
         </LabelList>
         <Label
@@ -48,8 +56,8 @@
             horizAlign="center"
             wrap="true"
             color="#EB6464FF"
-            translation="[140,560]">
-            <Font role="font" uri="font:SystemFontFile" size="24" />
+            translation="[140,602]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="28" />
         </Label>
     </children>
 </component>

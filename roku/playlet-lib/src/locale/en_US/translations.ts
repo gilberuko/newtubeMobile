@@ -1408,5 +1408,9 @@
         <source>Select keyboard language</source>
         <translation>Select keyboard language</translation>
     </message>
+    <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Tap here to link your YouTube account</translation>
+    </message>
 </context>
 </TS>

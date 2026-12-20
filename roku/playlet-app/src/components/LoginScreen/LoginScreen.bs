@@ -32,14 +32,14 @@ end function
 function RefreshRows() as void
     userText = m.user
     if userText = ""
-        userText = "toca para escribir"
+        userText = "Toca para escribir"
     end if
     passText = String(Len(m.pass), "*")
     if passText = ""
-        passText = "toca para escribir"
+        passText = "Toca para escribir"
     end if
-    m.fieldsContent.getChild(0).title = "Usuario: " + userText
-    m.fieldsContent.getChild(1).title = "Contraseña: " + passText
+    m.fieldsContent.getChild(0).title = "Usuario:  " + userText
+    m.fieldsContent.getChild(1).title = "Contraseña:  " + passText
     m.fieldsContent.getChild(2).title = "Entrar"
 end function
 

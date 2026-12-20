@@ -1372,5 +1372,9 @@
         <source>The session has expired.</source>
         <translation>Die Sitzung ist abgelaufen.</translation>
     </message>
+    <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Tap here to link your YouTube account</translation>
+    </message>
 </context>
 </TS>

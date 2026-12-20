@@ -1408,5 +1408,9 @@
         <source>Backend changed to OTTMTY-TUBE, because no Invidious instance is set.</source>
         <translation type="unfinished">Backend cambiado a OTTMTY-TUBE, porque no hay ninguna instancia de Invidious colocada.</translation>
     </message>
+    <message>
+        <source>Tap here to link your YouTube account</source>
+        <translation>Toca aquí para ligar tu cuenta de YouTube</translation>
+    </message>
 </context>
 </TS>

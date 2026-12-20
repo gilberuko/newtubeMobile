@@ -1,6 +1,5 @@
 import "pkg:/components/Dialog/DialogUtils.bs"
 import "pkg:/components/Navigation/Navigation.bs"
-import "pkg:/components/Screens/ProfileScreen/BackendTypeSelectionView/BackendTypeSelectionViewUtils.bs"
 import "pkg:/components/Screens/ProfileScreen/LoginUtils.bs"
 import "pkg:/components/Screens/ProfileScreen/ProfileView/ProfileViewUtils.bs"
 import "pkg:/source/utils/FocusManagement.bs"
@@ -41,42 +40,11 @@ function OnRowItemSelected() as void
     row = m.profileRowList.content.GetChild(0)
     selectedProfile = row.GetChild(index)
     if selectedProfile.type = "login"
-        backendTypeSelectionView = BackendTypeSelectionViewUtils.Open(m.appController)
-        backendTypeSelectionView.observeFieldScoped("selectedBackendType", FuncName(OnBackEndSelected))
+        LoginUtils.ShowYouTubeLoginDialog()
         return
     end if
 
     ProfileViewUtils.Open(selectedProfile, m.appController)
-end function
-
-function OnBackEndSelected(event as object) as void
-    backendTypeSelectionView = event.GetRoSGNode()
-    backendTypeSelectionView.unobserveFieldScoped("selectedBackendType")
-
-    selectedBackendType = event.getData()
-    if selectedBackendType = "BackendTypeInvidious"
-        OnLoginWithInvidiousSelected()
-    else if selectedBackendType = "BackendTypeYouTube"
-        LoginUtils.ShowLoginWithYouTubeDisclaimerDialog()
-    else
-        LogError("Unknown backend type:", selectedBackendType)
-    end if
-end function
-
-function OnLoginWithInvidiousSelected() as void
-    invidiousInstance = m.preferences["invidious.instance"]
-    if StringUtils.IsNullOrEmpty(invidiousInstance)
-        DialogUtils.ShowDialogEx({
-            title: "No Invidious Instance"
-            message: [
-                "OTTMTY-TUBE built-in backend does not support Invidious login.",
-                "Can only login with Invidious if an Invidious instance is set in the settings."
-            ]
-        })
-        return
-    end if
-
-    LoginUtils.ShowInvidiousLoginDialog()
 end function
 
 function OnCurrentProfileChanged() as void
