@@ -1,0 +1,136 @@
+name: TV Cobalt
+
+# App de TV "Tube OTTMTY" (com.ottmty.tubetv) a partir de TizenTube Cobalt oficial (un solo APK de 32 bits,
+# que corre también en equipos de 64 bits). Se desarma el APK oficial, se le cambia nombre, paquete, icono,
+# se quita el instalador/actualizador, se le pone el login del panel y se vuelve a firmar con la misma llave.
+# Resultado: YoTuve-Tv.apk en la rama tv-cobalt como artefacto y en el lanzamiento "tv-cobalt-latest".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [tv-cobalt]
+    paths:
+      - "tv-cobalt/**"
+      - ".github/workflows/tv-cobalt.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tv-cobalt
+  cancel-in-progress: true
+
+env:
+  COBALT_URL: https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk
+  COBALT_SHA: 72a3527f520db3a1b414916ad96481244e451c41e272ae33344ae5e79abb37dd
+  APKTOOL_URL: https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+  BUILD_TOOLS: "34.0.0"
+  PLATFORM: "android-34"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Herramientas de Android
+        run: |
+          set -euo pipefail
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS" "platforms;$PLATFORM" > /dev/null
+          echo "BT=$ANDROID_HOME/build-tools/$BUILD_TOOLS" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/$PLATFORM/android.jar" >> "$GITHUB_ENV"
+
+      - name: Bajar APK oficial y apktool
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -fL --retry 4 -o work/cobalt.apk "$COBALT_URL"
+          echo "$COBALT_SHA  work/cobalt.apk" | sha256sum -c -
+          curl -fL --retry 4 -o work/apktool.jar "$APKTOOL_URL"
+
+      - name: Desarmar
+        run: java -jar work/apktool.jar d -s -f -o work/dec work/cobalt.apk
+
+      - name: Datos de versión
+        run: |
+          echo "VCODE=$((3000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VNAME=32.72.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Cambiar nombre, paquete, icono, dirección del script
+        run: python3 tv-cobalt/patch_apk.py work/dec tv-cobalt/res "$VCODE" "$VNAME"
+
+      - name: Compilar el login (Java a dex)
+        run: |
+          set -euo pipefail
+          mkdir -p work/classes work/dexout
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d work/classes $(find tv-cobalt/java -name '*.java')
+          "$BT/d8" --release --min-api 24 --lib "$ANDROID_JAR" --output work/dexout $(find work/classes -name '*.class')
+          ls -la work/dexout
+          cp work/dexout/classes.dex work/dec/classes4.dex
+
+      - name: Armar APK
+        run: |
+          set -euo pipefail
+          java -jar work/apktool.jar b -o work/unsigned.apk work/dec
+          if ! unzip -l work/unsigned.apk | grep -q ' classes4.dex'; then
+            (cd work/dec && zip -q ../unsigned.apk classes4.dex)
+          fi
+          "$BT/zipalign" -p -f 4 work/unsigned.apk work/aligned.apk
+
+      - name: Firmar (misma llave de las otras apps)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/sign
+          .github/scripts/signing.sh work/sign
+          prop() { grep "^$1=" work/sign/keystore.properties | cut -d= -f2-; }
+          export KS_PASS="$(prop storePassword)" KEY_PASS="$(prop keyPassword)"
+          "$BT/apksigner" sign --ks "$(prop storeFile)" --ks-key-alias "$(prop keyAlias)" \
+            --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out YoTuve-Tv.apk work/aligned.apk
+          rm -rf work/sign
+
+      - name: Revisar APK
+        run: |
+          set -euo pipefail
+          "$BT/apksigner" verify --print-certs YoTuve-Tv.apk | grep -E "Verifies|SHA-256 digest" | head -3
+          "$BT/aapt2" dump badging YoTuve-Tv.apk > work/badging.txt
+          grep -E "^package:|^application-label:|launchable-activity|native-code|uses-permission: name='android.permission.REQUEST_INSTALL" work/badging.txt || true
+          grep -q "^package: name='com.ottmty.tubetv'" work/badging.txt
+          grep -q "application-label:'Tube OTTMTY'" work/badging.txt
+          grep -q "launchable-activity: name='com.ottmty.tube.panel.LoginActivity'" work/badging.txt
+          ! grep -q "REQUEST_INSTALL_PACKAGES" work/badging.txt
+          grep -q "native-code: 'armeabi-v7a'" work/badging.txt
+          unzip -l YoTuve-Tv.apk | grep -E "classes[0-9]*\.dex|libchrobalt|app_banner|ic_app" | head -20
+          # el dex nuevo trae las clases del login
+          unzip -p YoTuve-Tv.apk classes4.dex | strings | grep -c "com/ottmty/tube/panel/LoginActivity"
+          # la dirección del script quedó apuntando al panel y no a jsdelivr
+          unzip -p YoTuve-Tv.apk lib/armeabi-v7a/libchrobalt.so | strings | grep -E "ottmty.xyz/ott17/api/yt.php" | head -3
+          ! (unzip -p YoTuve-Tv.apk lib/armeabi-v7a/libchrobalt.so | strings | grep -q "jsdelivr.net/npm/@foxreis")
+          ls -la YoTuve-Tv.apk
+          sha256sum YoTuve-Tv.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YoTuve-Tv
+          path: YoTuve-Tv.apk
+          retention-days: 14
+
+      - name: Publicar en Lanzamientos (tv-cobalt-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release delete tv-cobalt-latest --yes --cleanup-tag || true
+          gh release create tv-cobalt-latest YoTuve-Tv.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Tube OTTMTY TV (Cobalt) de prueba" \
+            --notes "Prueba de la app de TV basada en TizenTube Cobalt. Version $VNAME (codigo $VCODE)."
