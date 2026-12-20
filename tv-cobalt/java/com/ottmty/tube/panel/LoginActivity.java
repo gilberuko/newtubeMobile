@@ -171,7 +171,7 @@ public class LoginActivity extends Activity {
         bl.topMargin = PanelUi.dp(c, 22);
         right.addView(buttons, bl);
 
-        final TextView hint = PanelUi.text(c, "Entrando… (OK o toca para opciones)", 13, PanelUi.GRAY, false);
+        final TextView hint = PanelUi.text(c, "Entrando… (OK para opciones)", 13, PanelUi.GRAY, false);
         hint.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams hl = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         hl.topMargin = PanelUi.dp(c, 22);
@@ -196,7 +196,6 @@ public class LoginActivity extends Activity {
         outer.setFocusable(true);
         outer.setFocusableInTouchMode(true);
         outer.requestFocus();
-        outer.setOnClickListener(v -> showOptions.run());
         outer.setOnKeyListener((v, keyCode, event) -> {
             if (event.getAction() == KeyEvent.ACTION_DOWN && keyCode != KeyEvent.KEYCODE_BACK) {
                 showOptions.run();
@@ -204,7 +203,43 @@ public class LoginActivity extends Activity {
             }
             return false;
         });
-        mMain.postDelayed(mAutoOpen, WELCOME_MS);
+        // Aviso de vencimiento (4 días o menos): la entrada automática espera a que se cierre.
+        boolean notice = PanelNotice.showIfDue(this, () -> {
+            if (!mWelcomeDone && buttons.getVisibility() != View.VISIBLE) mMain.postDelayed(mAutoOpen, 1500L);
+        });
+        if (!notice) mMain.postDelayed(mAutoOpen, WELCOME_MS);
+        checkScript(right);
+    }
+
+    /** Revisa que el panel entregue el script de YouTube; si no, lo avisa en pantalla. */
+    private void checkScript(final LinearLayout where) {
+        final Context c = this;
+        new Thread(() -> {
+            int code = -1;
+            String type = "";
+            try {
+                java.net.HttpURLConnection h = (java.net.HttpURLConnection) new java.net.URL(PanelConfig.PANEL_BASE + "/api/yt.php").openConnection();
+                h.setConnectTimeout(6000);
+                h.setReadTimeout(6000);
+                h.setRequestMethod("HEAD");
+                h.setInstanceFollowRedirects(false);
+                code = h.getResponseCode();
+                type = String.valueOf(h.getContentType());
+                h.disconnect();
+            } catch (Exception ignored) {
+            }
+            final boolean ok = code == 200 && type.toLowerCase(Locale.US).contains("javascript");
+            final String msg = code < 0 ? "Sin conexión al panel: YouTube abrirá sin las mejoras."
+                    : "No se encontró el script del panel (" + code + "): YouTube abrirá sin las mejoras.";
+            if (!ok) mMain.post(() -> {
+                if (isFinishing() || mWelcomeDone) return;
+                TextView t = PanelUi.text(c, msg, 12, PanelUi.ERROR, false);
+                t.setGravity(Gravity.CENTER);
+                LinearLayout.LayoutParams p = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                p.topMargin = PanelUi.dp(c, 14);
+                where.addView(t, p);
+            });
+        }).start();
     }
 
     @Override
@@ -321,7 +356,7 @@ public class LoginActivity extends Activity {
         switch (r.status) {
             case SUCCESS:
                 PanelSession.save(this, user, pass, r);
-                openApp();
+                buildWelcome();
                 break;
             case EXPIRED:
                 showError("Tu cuenta venció. Renuévala para entrar.");
