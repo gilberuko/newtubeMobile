@@ -23,7 +23,7 @@ end function
 function Show(notice as string) as void
     m.top.visible = true
     m.busy = false
-    m.message.color = "#FF6B6BFF"
+    m.message.color = "#EB6464FF"
     m.message.text = notice
     ' bs:disable-next-line NO_SET_FOCUS
     m.fields.setFocus(true)
@@ -65,9 +65,9 @@ function ShowKeyboard(title as string, value as string, secure as boolean) as vo
     dialog.text = value
     dialog.buttons = ["Aceptar", "Cancelar"]
     if secure
-        box = dialog.textEditBox
-        if box <> invalid
-            box.secureMode = true
+        editBox = dialog.textEditBox
+        if editBox <> invalid
+            editBox.secureMode = true
         end if
     end if
     ' bs:disable-next-line NO_OBSERVE_STRING_CALLBACK
@@ -92,7 +92,7 @@ end function
 
 function StartLogin() as void
     if m.user = "" or m.pass = ""
-        m.message.color = "#FF6B6BFF"
+        m.message.color = "#EB6464FF"
         m.message.text = "Escribe tu usuario y contraseña."
         return
     end if
@@ -129,7 +129,7 @@ function OnLoginResult() as void
     if result.maxDevices <> invalid
         maxDevices = result.maxDevices
     end if
-    m.message.color = "#FF6B6BFF"
+    m.message.color = "#EB6464FF"
     m.message.text = PanelSession.StatusMessage(status, maxDevices)
 end function
 

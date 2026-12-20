@@ -32,7 +32,7 @@ function DoLogin() as object
     invalidSeen = false
     expiredSeen = false
     for each host in hosts
-        probe = Probe(host)
+        probe = ProbeServer(host)
         if probe.state = "ACTIVE"
             device = DeviceCall("login")
             if device.state = "LIMIT"
@@ -63,7 +63,7 @@ end function
 
 ' Revisa una sesión guardada. Sin conexión devuelve NO_CONNECTION y la app conserva la sesión.
 function DoRevalidate() as object
-    probe = Probe(m.top.host)
+    probe = ProbeServer(m.top.host)
     if probe.state = "EXPIRED"
         return { status: "EXPIRED" }
     else if probe.state = "INVALID"
@@ -150,7 +150,7 @@ end function
 ' ---- Servidor Xtream -------------------------------------------------------------
 
 ' state: ACTIVE, EXPIRED, INVALID o NO_SERVER
-function Probe(host as string) as object
+function ProbeServer(host as string) as object
     base = host
     if Left(LCase(base), 4) <> "http"
         base = "http://" + base

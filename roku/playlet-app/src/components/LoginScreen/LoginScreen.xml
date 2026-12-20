@@ -7,7 +7,7 @@
         <Rectangle
             width="1280"
             height="720"
-            color="#0A0A0AFF" />
+            color="#141418FF" />
         <Poster
             id="logo"
             uri="pkg:/images/login-logo.png"
@@ -19,7 +19,7 @@
             text="Iniciar sesión"
             width="1280"
             horizAlign="center"
-            color="#FFFFFFFF"
+            color="#EBEBEBFF"
             translation="[0,225]">
             <Font role="font" uri="font:BoldSystemFontFile" size="40" />
         </Label>
@@ -37,8 +37,8 @@
             translation="[370,345]"
             itemSize="[540,56]"
             numRows="3"
-            color="#FFFFFFFF"
-            focusedColor="#FFFFFFFF">
+            color="#EBEBEBFF"
+            focusedColor="#EBEBEBFF">
             <ContentNode id="fieldsContent" role="content" />
         </LabelList>
         <Label
@@ -47,7 +47,7 @@
             height="80"
             horizAlign="center"
             wrap="true"
-            color="#FF6B6BFF"
+            color="#EB6464FF"
             translation="[140,560]">
             <Font role="font" uri="font:SystemFontFile" size="24" />
         </Label>
