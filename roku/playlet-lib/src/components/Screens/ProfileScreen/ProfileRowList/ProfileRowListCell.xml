@@ -78,12 +78,13 @@
             </Poster>
             <Label
                 id="UsernameLabel"
-                width="360"
-                height="110"
+                width="230"
+                height="80"
                 wrap="true"
                 maxLines="3"
                 horizAlign="center"
-                translation="[-80,250]">
+                translation="[-35,190]">
+                <Font role="font" uri="font:BoldSystemFontFile" size="22" />
             </Label>
             <Label
                 id="ServerLabel"

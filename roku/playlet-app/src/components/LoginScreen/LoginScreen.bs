@@ -1,22 +1,19 @@
 import "pkg:/source/PanelSession.bs"
 
 function Init() as void
-    m.fields = m.top.findNode("fields")
-    m.fieldsContent = m.top.findNode("fieldsContent")
+    m.rows = [m.top.findNode("row0"), m.top.findNode("row1"), m.top.findNode("row2")]
+    m.focusBars = [m.top.findNode("focus0"), m.top.findNode("focus1"), m.top.findNode("focus2")]
     m.message = m.top.findNode("message")
     m.user = ""
     m.pass = ""
     m.editing = ""
     m.busy = false
     m.task = invalid
+    m.index = 0
+    m.top.focusable = true
 
-    m.fieldsContent.createChild("ContentNode")
-    m.fieldsContent.createChild("ContentNode")
-    m.fieldsContent.createChild("ContentNode")
     RefreshRows()
-
-    ' bs:disable-next-line NO_OBSERVE_STRING_CALLBACK
-    m.fields.observeField("itemSelected", "OnItemSelected")
+    ShowFocus()
 end function
 
 ' Muestra la pantalla; notice es el motivo por el que se pide volver a entrar (puede ir vacío).
@@ -26,7 +23,13 @@ function Show(notice as string) as void
     m.message.color = "#EB6464FF"
     m.message.text = notice
     ' bs:disable-next-line NO_SET_FOCUS
-    m.fields.setFocus(true)
+    m.top.setFocus(true)
+end function
+
+function ShowFocus() as void
+    for i = 0 to 2
+        m.focusBars[i].visible = (i = m.index)
+    end for
 end function
 
 function RefreshRows() as void
@@ -38,17 +41,16 @@ function RefreshRows() as void
     if passText = ""
         passText = "Toca para escribir"
     end if
-    m.fieldsContent.getChild(0).title = "Usuario:  " + userText
-    m.fieldsContent.getChild(1).title = "Contraseña:  " + passText
-    m.fieldsContent.getChild(2).title = "Entrar"
+    m.rows[0].text = "Usuario:  " + userText
+    m.rows[1].text = "Contraseña:  " + passText
+    m.rows[2].text = "ENTRAR"
 end function
 
-function OnItemSelected() as void
+function OnItemSelected(index as integer) as void
     if m.busy
         return
     end if
 
-    index = m.fields.itemSelected
     if index = 0
         ShowKeyboard("Usuario", m.user, false)
     else if index = 1
@@ -87,7 +89,7 @@ function OnKeyboardButton(event as object) as void
     end if
     dialog.close = true
     ' bs:disable-next-line NO_SET_FOCUS
-    m.fields.setFocus(true)
+    m.top.setFocus(true)
 end function
 
 function StartLogin() as void
@@ -134,8 +136,27 @@ function OnLoginResult() as void
 end function
 
 function onKeyEvent(key as string, press as boolean) as boolean
-    if press and key = "back"
+    if not press
+        return false
+    end if
+
+    if key = "back"
         m.top.getScene().exitChannel = true
+        return true
+    else if key = "down"
+        if m.index < 2
+            m.index = m.index + 1
+            ShowFocus()
+        end if
+        return true
+    else if key = "up"
+        if m.index > 0
+            m.index = m.index - 1
+            ShowFocus()
+        end if
+        return true
+    else if key = "OK"
+        OnItemSelected(m.index)
         return true
     end if
     return false

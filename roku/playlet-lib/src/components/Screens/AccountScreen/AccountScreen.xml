@@ -30,19 +30,21 @@
         <Label id="expiresValue" width="940" color="#FFFFFFFF" translation="[170,405]">
             <Font role="font" uri="font:BoldSystemFontFile" size="42" />
         </Label>
-        <Rectangle width="460" height="80" color="#8E2724FF" translation="[130,500]" />
-        <LabelList
-            id="AccountList"
-            translation="[130,500]"
-            itemSize="[460,80]"
-            numRows="1"
-            textHorizAlign="center"
-            focusBitmapUri="pkg:/images/ottmty-focus.png"
-            focusFootprintBitmapUri="pkg:/images/ottmty-footprint.png"
-            font="font:LargeBoldSystemFont"
-            color="#FFFFFFFF"
-            focusedColor="#FFFFFFFF">
-            <ContentNode id="AccountListContent" role="content" />
-        </LabelList>
+        <Rectangle id="logoutBorder" width="476" height="96" color="#FFFFFFFF" visible="false" translation="[122,492]" />
+        <Group id="logoutButton">
+            <Rectangle width="460" height="80" color="#8E2724FF" translation="[130,500]" />
+            <Rectangle id="logoutFocus" width="460" height="80" color="#E53935FF" visible="false" translation="[130,500]" />
+            <Label
+                id="logoutLabel"
+                text="Cerrar sesión"
+                width="460"
+                height="80"
+                horizAlign="center"
+                vertAlign="center"
+                color="#FFFFFFFF"
+                translation="[130,500]">
+                <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+            </Label>
+        </Group>
     </children>
 </component>

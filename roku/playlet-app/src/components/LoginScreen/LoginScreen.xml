@@ -33,22 +33,20 @@
             <Font role="font" uri="font:BoldSystemFontFile" size="28" />
         </Label>
         <Rectangle width="640" height="76" color="#34343CFF" translation="[320,320]" />
+        <Rectangle id="focus0" width="640" height="76" color="#E53935FF" visible="false" translation="[320,320]" />
+        <Label id="row0" width="640" height="76" horizAlign="center" vertAlign="center" color="#FFFFFFFF" translation="[320,320]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+        </Label>
         <Rectangle width="640" height="76" color="#34343CFF" translation="[320,410]" />
+        <Rectangle id="focus1" width="640" height="76" color="#E53935FF" visible="false" translation="[320,410]" />
+        <Label id="row1" width="640" height="76" horizAlign="center" vertAlign="center" color="#FFFFFFFF" translation="[320,410]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+        </Label>
         <Rectangle width="640" height="76" color="#8E2724FF" translation="[320,500]" />
-        <LabelList
-            id="fields"
-            translation="[320,320]"
-            itemSize="[640,76]"
-            itemSpacing="[0,14]"
-            numRows="3"
-            textHorizAlign="center"
-            focusBitmapUri="pkg:/images/ottmty-focus.png"
-            focusFootprintBitmapUri="pkg:/images/ottmty-footprint.png"
-            font="font:LargeBoldSystemFont"
-            color="#FFFFFFFF"
-            focusedColor="#FFFFFFFF">
-            <ContentNode id="fieldsContent" role="content" />
-        </LabelList>
+        <Rectangle id="focus2" width="640" height="76" color="#E53935FF" visible="false" translation="[320,500]" />
+        <Label id="row2" width="640" height="76" horizAlign="center" vertAlign="center" color="#FFFFFFFF" translation="[320,500]">
+            <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+        </Label>
         <Label
             id="message"
             width="1000"

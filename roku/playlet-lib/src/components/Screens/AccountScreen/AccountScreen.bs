@@ -8,8 +8,9 @@ import "pkg:/source/utils/Types.bs"
 ' La sesión la guarda el arranque de la app en la sección "OTTMTY" del registro.
 
 function Init() as void
-    m.list = m.top.findNode("AccountList")
-    m.content = m.top.findNode("AccountListContent")
+    m.button = m.top.findNode("logoutButton")
+    m.logoutBorder = m.top.findNode("logoutBorder")
+    m.logoutFocus = m.top.findNode("logoutFocus")
     m.top.focusable = true
 end function
 
@@ -17,20 +18,25 @@ function OnNodeReady() as void
     SetNavigation(invalid, RemoteKeys.Back, m.navBar)
     SetNavigation(invalid, RemoteKeys.Left, m.navBar)
 
-    m.list.observeField("itemSelected", FuncName(OnItemSelected))
     ShowAccount()
 end function
 
 function OnFocusChange() as void
+    m.logoutBorder.visible = m.top.focus
+    m.logoutFocus.visible = m.top.focus
     if not m.top.focus
         return
     end if
 
     ShowAccount()
-    NodeSetFocus(m.list, true)
+    NodeSetFocus(m.button, true)
 end function
 
 function OnKeyEvent(key as string, press as boolean) as boolean
+    if press and key = RemoteKeys.Ok
+        OnItemSelected()
+        return true
+    end if
     navigation = NavigationKeyHandler(key, press)
     return navigation.handled
 end function
@@ -72,11 +78,6 @@ function ShowAccount() as void
     m.top.findNode("typeValue").text = accountType
     m.top.findNode("expiresValue").text = expiresText
 
-    while m.content.getChildCount() > 0
-        m.content.removeChildIndex(0)
-    end while
-    node = m.content.createChild("ContentNode")
-    node.title = "Cerrar sesión"
 end function
 
 function FormatDate(seconds as integer) as string
@@ -95,11 +96,6 @@ function Pad2(value as integer) as string
 end function
 
 function OnItemSelected() as void
-    ' La última fila es "Cerrar sesión"
-    if m.list.itemSelected <> m.content.getChildCount() - 1
-        return
-    end if
-
     dialog = DialogUtils.ShowDialogEx({
         title: "Cerrar sesión"
         message: "¿Quieres cerrar sesión? Tendrás que volver a entrar con tu usuario y contraseña."
