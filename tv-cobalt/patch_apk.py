@@ -58,10 +58,14 @@ def patch_manifest(dec, code, name):
     if 'n1:exported="true"' not in head:
         fail("exported")
     head = head.replace('n1:exported="true"', 'n1:exported="false"')
+    # Siempre horizontal (en celular se acomoda sola), como la TV.
+    head = head.replace(' n1:launchMode="singleTask"', ' n1:launchMode="singleTask" n1:screenOrientation="sensorLandscape"', 1)
+    if "sensorLandscape" not in head:
+        fail("orientación de la actividad principal")
     s = s[:m.start()] + head + body + tail + s[m.end():]
 
     login = ('\n        <activity n1:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"'
-             ' n1:exported="true" n1:launchMode="singleTask" n1:name="%s" n1:theme="@android:style/Theme.DeviceDefault.NoActionBar">'
+             ' n1:exported="true" n1:launchMode="singleTask" n1:name="%s" n1:screenOrientation="sensorLandscape" n1:theme="@android:style/Theme.DeviceDefault.NoActionBar">'
              % LOGIN + "".join(filters) + '\n        </activity>')
     i = s.index(tail, s.index(MAIN)) + len(tail)
     s = s[:i] + login + s[i:]
@@ -124,6 +128,13 @@ def patch_lib(dec):
     d = d.replace(url_old, b_new)
     if b"cdn.jsdelivr.net/npm/@foxreis" in d:
         fail("quedó la dirección vieja")
+    # El aviso "no se pudo llegar al servidor" del script inyectado se anula (misma longitud): si el
+    # script no carga simplemente no hay mejoras, sin diálogo de error al abrir.
+    alert = b"h5vcc.tizentube.ShowAlertDialog('Error', errMsg)"
+    if d.count(alert) != 2:
+        fail("el aviso de error aparece %d veces" % d.count(alert))
+    quiet = b"void 0"
+    d = d.replace(alert, quiet + b" " * (len(alert) - len(quiet)))
     # Mensaje de error del script inyectado (misma longitud).
     for old, new in [(b"JSDelivr", b"Servidor"),
                      (b"TizenTube userscript", b"Tube OTTMTY script  ")]:

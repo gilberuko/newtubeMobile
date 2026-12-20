@@ -8,7 +8,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -19,15 +21,20 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
 /**
- * Pantalla de inicio de sesión (tema oscuro tipo YouTube) ligada al panel ibo.
- * Sin sesión, la app no pasa de aquí.
+ * Entrada de la app: pantalla de inicio de sesión (tema oscuro) ligada al panel ibo. Sin sesión no se
+ * pasa de aquí; con sesión se muestra un resumen de la cuenta unos segundos y se abre YouTube (Cobalt).
+ * En horizontal usa dos columnas para que todo quepa sin hacer scroll.
  */
 public class LoginActivity extends Activity {
+    /** Segundos que se ve la cuenta (con su vencimiento) antes de entrar sola. */
+    private static final long WELCOME_MS = 4000L;
+
     private final Handler mMain = new Handler(Looper.getMainLooper());
     private EditText mUser;
     private EditText mPass;
@@ -35,10 +42,18 @@ public class LoginActivity extends Activity {
     private TextView mError;
     private ProgressBar mProgress;
     private boolean mBusy;
+    private boolean mWelcomeDone;
+    private final Runnable mAutoOpen = new Runnable() {
+        @Override
+        public void run() {
+            if (!mWelcomeDone && !isFinishing()) openApp();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        PanelServer.start(this);
         if (PanelSession.isLoggedIn(this)) {
             // Cada apertura: se revisa la cuenta y se muestra un resumen corto antes de entrar.
             PanelGate.revalidate(this, true);
@@ -56,50 +71,91 @@ public class LoginActivity extends Activity {
         if (!notice.isEmpty()) showError(notice);
     }
 
+    private boolean isLandscape() {
+        DisplayMetrics m = getResources().getDisplayMetrics();
+        return m.widthPixels > m.heightPixels;
+    }
 
-    private boolean mWelcomeDone;
-    private final Runnable mAutoOpen = new Runnable() {
-        @Override
-        public void run() {
-            if (!mWelcomeDone && !isFinishing()) openApp();
-        }
-    };
+    private int heightDp() {
+        DisplayMetrics m = getResources().getDisplayMetrics();
+        return Math.round(m.heightPixels / m.density);
+    }
 
-    /** Pantalla corta con la cuenta: entra sola; con OK se puede continuar o cerrar sesión. */
-    private void buildWelcome() {
-        final Context c = this;
+    private static LinearLayout.LayoutParams lp(int w, int h) {
+        return new LinearLayout.LayoutParams(w, h);
+    }
+
+    /** Raíz común: horizontal (dos columnas) en pantalla ancha, vertical en pantalla alta. */
+    private LinearLayout newRoot(Context c) {
         LinearLayout outer = new LinearLayout(c);
-        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setOrientation(isLandscape() ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         outer.setGravity(Gravity.CENTER);
         outer.setBackgroundColor(PanelUi.BG);
-        int pad = PanelUi.dp(c, 32);
+        int pad = PanelUi.dp(c, isLandscape() ? 24 : 24);
         outer.setPadding(pad, pad, pad, pad);
+        return outer;
+    }
 
+    private LinearLayout newColumn(Context c, LinearLayout outer) {
+        LinearLayout col = new LinearLayout(c);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.CENTER_VERTICAL);
+        int gap = PanelUi.dp(c, 16);
+        if (isLandscape()) {
+            LinearLayout.LayoutParams p = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.weight = 1;
+            p.leftMargin = gap;
+            p.rightMargin = gap;
+            outer.addView(col, p);
+        } else {
+            outer.addView(col, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return col;
+    }
+
+    private void addBrand(Context c, LinearLayout col, String subtitleText) {
+        boolean compact = heightDp() < 420;
         PanelUi.MarkView mark = new PanelUi.MarkView(c);
-        int markSize = PanelUi.dp(c, 96);
-        outer.addView(mark, new LinearLayout.LayoutParams(markSize, markSize));
+        int markSize = PanelUi.dp(c, compact ? 72 : 96);
+        col.addView(mark, lp(markSize, markSize));
 
-        TextView title = PanelUi.text(c, PanelConfig.APP_NAME, 32, PanelUi.WHITE, true);
+        TextView title = PanelUi.text(c, PanelConfig.APP_NAME, compact ? 28 : 32, PanelUi.WHITE, true);
         title.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams tl = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tl.topMargin = PanelUi.dp(c, 12);
-        outer.addView(title, tl);
+        col.addView(title, tl);
 
+        if (subtitleText != null) {
+            TextView sub = PanelUi.text(c, subtitleText, 15, PanelUi.GRAY, false);
+            sub.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams sl = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sl.topMargin = PanelUi.dp(c, 4);
+            col.addView(sub, sl);
+        }
+    }
+
+    /** Pantalla corta con la cuenta: entra sola; con OK (o tocando) se puede continuar o cerrar sesión. */
+    private void buildWelcome() {
+        final Context c = this;
+        LinearLayout outer = newRoot(c);
+
+        LinearLayout left = newColumn(c, outer);
+        addBrand(c, left, null);
+
+        LinearLayout right = newColumn(c, outer);
         String info = "Cuenta: " + PanelSession.getUser(c);
         long exp = PanelSession.getExpires(c);
         if (exp > 0) {
             info += "\nVence: " + new SimpleDateFormat("dd/MM/yyyy", new Locale("es", "MX")).format(new Date(exp * 1000L));
         }
-        TextView acc = PanelUi.text(c, info, 16, PanelUi.GRAY, false);
+        TextView acc = PanelUi.text(c, info, 18, PanelUi.WHITE, false);
         acc.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        al.topMargin = PanelUi.dp(c, 8);
-        outer.addView(acc, al);
+        right.addView(acc, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final LinearLayout buttons = new LinearLayout(c);
         buttons.setOrientation(LinearLayout.VERTICAL);
         buttons.setVisibility(View.GONE);
-        Button go = PanelUi.button(c, "Continuar", true);
+        final Button go = PanelUi.button(c, "Continuar", true);
         go.setOnClickListener(v -> openApp());
         Button out = PanelUi.button(c, "Cerrar sesión", false);
         out.setOnClickListener(v -> {
@@ -107,41 +163,48 @@ public class LoginActivity extends Activity {
             PanelGate.userLogout(this);
             finish();
         });
-        buttons.addView(go, new LinearLayout.LayoutParams(PanelUi.dp(c, 320), PanelUi.dp(c, 52)));
-        LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(PanelUi.dp(c, 320), PanelUi.dp(c, 52));
+        buttons.addView(go, lp(PanelUi.dp(c, 280), PanelUi.dp(c, 52)));
+        LinearLayout.LayoutParams ol = lp(PanelUi.dp(c, 280), PanelUi.dp(c, 52));
         ol.topMargin = PanelUi.dp(c, 12);
         buttons.addView(out, ol);
-        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams bl = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         bl.topMargin = PanelUi.dp(c, 22);
-        outer.addView(buttons, bl);
+        right.addView(buttons, bl);
 
-        final TextView hint = PanelUi.text(c, "Entrando… (OK para opciones)", 13, PanelUi.GRAY, false);
+        final TextView hint = PanelUi.text(c, "Entrando… (OK o toca para opciones)", 13, PanelUi.GRAY, false);
         hint.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams hl = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         hl.topMargin = PanelUi.dp(c, 22);
-        outer.addView(hint, hl);
+        right.addView(hint, hl);
 
-        ProgressBar bar = new ProgressBar(c);
+        final ProgressBar bar = new ProgressBar(c);
         bar.getIndeterminateDrawable().setColorFilter(PanelUi.RED, PorterDuff.Mode.SRC_IN);
-        outer.addView(bar, new LinearLayout.LayoutParams(PanelUi.dp(c, 32), PanelUi.dp(c, 32)));
+        LinearLayout.LayoutParams pl = lp(PanelUi.dp(c, 32), PanelUi.dp(c, 32));
+        pl.topMargin = PanelUi.dp(c, 12);
+        right.addView(bar, pl);
 
         setContentView(outer);
-        // Cualquier tecla (OK, flechas) detiene la entrada automática y muestra las opciones.
+        final Runnable showOptions = () -> {
+            if (mWelcomeDone || buttons.getVisibility() == View.VISIBLE) return;
+            mMain.removeCallbacks(mAutoOpen);
+            hint.setVisibility(View.GONE);
+            bar.setVisibility(View.GONE);
+            buttons.setVisibility(View.VISIBLE);
+            go.requestFocus();
+        };
+        // Cualquier tecla (OK, flechas) o un toque detiene la entrada automática y muestra las opciones.
         outer.setFocusable(true);
         outer.setFocusableInTouchMode(true);
         outer.requestFocus();
+        outer.setOnClickListener(v -> showOptions.run());
         outer.setOnKeyListener((v, keyCode, event) -> {
-            if (event.getAction() == android.view.KeyEvent.ACTION_DOWN && !mWelcomeDone && buttons.getVisibility() != View.VISIBLE) {
-                mMain.removeCallbacks(mAutoOpen);
-                hint.setVisibility(View.GONE);
-                bar.setVisibility(View.GONE);
-                buttons.setVisibility(View.VISIBLE);
-                go.requestFocus();
+            if (event.getAction() == KeyEvent.ACTION_DOWN && keyCode != KeyEvent.KEYCODE_BACK) {
+                showOptions.run();
                 return true;
             }
             return false;
         });
-        mMain.postDelayed(mAutoOpen, 2500);
+        mMain.postDelayed(mAutoOpen, WELCOME_MS);
     }
 
     @Override
@@ -151,42 +214,25 @@ public class LoginActivity extends Activity {
     }
 
     private void buildUi() {
-        final boolean tv = PanelConfig.IS_TV;
         final Context c = this;
-
         ScrollView scroll = new ScrollView(c);
         scroll.setBackgroundColor(PanelUi.BG);
         scroll.setFillViewport(true);
 
-        LinearLayout outer = new LinearLayout(c);
-        outer.setOrientation(LinearLayout.VERTICAL);
-        outer.setGravity(Gravity.CENTER);
-        int pad = PanelUi.dp(c, tv ? 32 : 24);
-        outer.setPadding(pad, pad, pad, pad);
-        scroll.addView(outer, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout outer = newRoot(c);
+        scroll.addView(outer, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // El ScrollView solo hace de red de seguridad: en horizontal todo cabe sin desplazarse.
+        outer.setMinimumHeight(getResources().getDisplayMetrics().heightPixels);
 
-        LinearLayout col = new LinearLayout(c);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        outer.addView(col, new LinearLayout.LayoutParams(
-                tv ? PanelUi.dp(c, 460) : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout left = newColumn(c, outer);
+        addBrand(c, left, "Inicia sesión con tu cuenta");
 
-        PanelUi.MarkView mark = new PanelUi.MarkView(c);
-        int markSize = PanelUi.dp(c, tv ? 96 : 80);
-        col.addView(mark, new LinearLayout.LayoutParams(markSize, markSize));
-
-        TextView title = PanelUi.text(c, PanelConfig.APP_NAME, tv ? 32 : 28, PanelUi.WHITE, true);
-        title.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        titleLp.topMargin = PanelUi.dp(c, 12);
-        col.addView(title, titleLp);
-
-        TextView subtitle = PanelUi.text(c, "Inicia sesión con tu cuenta", 15, PanelUi.GRAY, false);
-        subtitle.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = PanelUi.dp(c, 4);
-        subLp.bottomMargin = PanelUi.dp(c, 24);
-        col.addView(subtitle, subLp);
+        LinearLayout col = isLandscape() ? newColumn(c, outer) : left;
+        if (!isLandscape()) {
+            // En vertical, un poco de aire entre el título y los campos.
+            View gap = new View(c);
+            col.addView(gap, lp(1, PanelUi.dp(c, 20)));
+        }
 
         mUser = field(c, "Usuario", false);
         mPass = field(c, "Contraseña", true);
@@ -196,33 +242,34 @@ public class LoginActivity extends Activity {
             submit();
             return true;
         });
-        col.addView(mUser, fieldParams(c, 0));
-        col.addView(mPass, fieldParams(c, 12));
+        int fieldW = ViewGroup.LayoutParams.MATCH_PARENT;
+        col.addView(mUser, fieldParams(c, 0, fieldW));
+        col.addView(mPass, fieldParams(c, 12, fieldW));
 
         mError = PanelUi.text(c, "", 14, PanelUi.ERROR, false);
         mError.setGravity(Gravity.CENTER);
         mError.setVisibility(View.GONE);
-        LinearLayout.LayoutParams errLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        errLp.topMargin = PanelUi.dp(c, 14);
+        LinearLayout.LayoutParams errLp = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        errLp.topMargin = PanelUi.dp(c, 10);
         col.addView(mError, errLp);
 
         mButton = PanelUi.button(c, "Entrar", true);
         mButton.setOnClickListener(v -> submit());
-        LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, PanelUi.dp(c, 52));
-        btnLp.topMargin = PanelUi.dp(c, 20);
+        LinearLayout.LayoutParams btnLp = lp(ViewGroup.LayoutParams.MATCH_PARENT, PanelUi.dp(c, 52));
+        btnLp.topMargin = PanelUi.dp(c, 16);
         col.addView(mButton, btnLp);
 
         mProgress = new ProgressBar(c);
         mProgress.getIndeterminateDrawable().setColorFilter(PanelUi.RED, PorterDuff.Mode.SRC_IN);
         mProgress.setVisibility(View.GONE);
-        LinearLayout.LayoutParams progLp = new LinearLayout.LayoutParams(PanelUi.dp(c, 32), PanelUi.dp(c, 32));
-        progLp.topMargin = PanelUi.dp(c, 16);
+        LinearLayout.LayoutParams progLp = lp(PanelUi.dp(c, 28), PanelUi.dp(c, 28));
+        progLp.topMargin = PanelUi.dp(c, 8);
         col.addView(mProgress, progLp);
 
         TextView footer = PanelUi.text(c, "Usa el usuario y la contraseña que te dieron.", 13, PanelUi.GRAY, false);
         footer.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams footLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        footLp.topMargin = PanelUi.dp(c, 22);
+        LinearLayout.LayoutParams footLp = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        footLp.topMargin = PanelUi.dp(c, 12);
         col.addView(footer, footLp);
 
         setContentView(scroll);
@@ -246,8 +293,8 @@ public class LoginActivity extends Activity {
         return e;
     }
 
-    private LinearLayout.LayoutParams fieldParams(Context c, int topDp) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    private LinearLayout.LayoutParams fieldParams(Context c, int topDp, int width) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = PanelUi.dp(c, topDp);
         return lp;
     }
