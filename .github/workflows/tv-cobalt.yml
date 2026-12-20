@@ -135,3 +135,6 @@ jobs:
           gh release create tv-cobalt-latest YoTuve-Tv.apk --prerelease --target "$GITHUB_SHA" \
             --title "Tube OTTMTY TV (Cobalt) de prueba" \
             --notes "Prueba de la app de TV basada en TizenTube Cobalt. Version $VNAME (codigo $VCODE)."
+          # Si GitHub la dejó como borrador, se publica.
+          sleep 3
+          gh release edit tv-cobalt-latest --draft=false --prerelease
