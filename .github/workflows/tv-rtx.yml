@@ -1,0 +1,195 @@
+name: TV RTX base
+
+# App de TV "Tube OTTMTY" (com.ottmty.tubetv) a partir del YT.apk que ya usa Gilberto (TizenTube Cobalt con motor
+# de 32 y 64 bits, un solo APK). Se desarma, se QUITA todo el login/panel de RTX, se le pone el login del panel
+# OTTMTY, nombre, icono y paquete, se quita el instalador/actualizador y se vuelve a firmar con la misma llave.
+# Además publica el script del menú de Ajustes (rama ott-js, servido por jsDelivr) ya adaptado a Tube OTTMTY.
+# Resultado: YoTuve-Tv.apk como artefacto y en el lanzamiento "tv-rtx-latest".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [tv-rtx]
+    paths:
+      - "tv-rtx/**"
+      - "tv-cobalt/java/**"
+      - "tv-cobalt/patch_userscript.py"
+      - ".github/workflows/tv-rtx.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tv-rtx
+  cancel-in-progress: true
+
+env:
+  BASE_SHA: 92ddf35d6e225fcba4ce3f24641b910971b9e0f91650d767b51c7f4ce5cdeddd
+  SCRIPT_PKG: "@00sanoj00/rtxtube@1.3.3"
+  APKTOOL_URL: https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+  SCRIPT_URL: "https://cdn.jsdelivr.net/gh/gilberuko/newtubeMobile@ott-js/y.js?o=&ver="
+  BUILD_TOOLS: "35.0.0"
+  PLATFORM: "android-35"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Herramientas de Android
+        run: |
+          set -euo pipefail
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS" "platforms;$PLATFORM" > /dev/null
+          echo "BT=$ANDROID_HOME/build-tools/$BUILD_TOOLS" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/$PLATFORM/android.jar" >> "$GITHUB_ENV"
+
+      # ---------------------------------------------------------------- script del menú de Ajustes
+      - name: Script de Ajustes adaptado
+        run: |
+          set -euo pipefail
+          mkdir -p work/npm && cd work/npm
+          npm pack "$SCRIPT_PKG" > /dev/null
+          tar xzf *.tgz
+          cd ../..
+          python3 tv-rtx/patch_rtx_script.py work/npm/package/dist/userScript.js work/y.js
+          node --check work/y.js
+          ls -la work/y.js
+
+      - name: Publicar script en la rama ott-js
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          cp work/y.js "$d/y.js"
+          cd "$d"
+          git init -q -b ott-js
+          git config user.name github-actions; git config user.email actions@github.com
+          git add y.js
+          git commit -q -m "Script de Tube OTTMTY"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -q -f origin ott-js
+          # Limpia la copia guardada por jsDelivr y espera a que entregue el archivo nuevo.
+          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@ott-js/y.js" > /dev/null || true
+          want=$(sha256sum y.js | cut -d' ' -f1)
+          for i in 1 2 3 4 5 6 7 8; do
+            got=$(curl -fsL "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@ott-js/y.js" | sha256sum | cut -d' ' -f1 || true)
+            echo "intento $i: $got"
+            if [ "$got" = "$want" ]; then echo "jsDelivr entrega el script nuevo"; exit 0; fi
+            sleep 15
+            curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@ott-js/y.js" > /dev/null || true
+          done
+          echo "::warning::jsDelivr aún no entrega el script nuevo (puede tardar unos minutos); el APK se arma igual"
+
+      # ---------------------------------------------------------------- APK
+      - name: Bajar la base y apktool
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          git fetch --depth 1 origin tv-rtx-base
+          git show FETCH_HEAD:YT.apk > work/base.apk
+          echo "$BASE_SHA  work/base.apk" | sha256sum -c -
+          curl -fL --retry 4 -o work/apktool.jar "$APKTOOL_URL"
+
+      - name: Desarmar
+        run: java -jar work/apktool.jar d -f -o work/dec work/base.apk
+
+      - name: Datos de versión
+        run: |
+          echo "VCODE=$((3600 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VNAME=32.72.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Quitar RTX y poner nombre, paquete, icono
+        run: python3 tv-rtx/patch_rtx_apk.py work/dec tv-rtx/res "$VCODE" "$VNAME" "$SCRIPT_URL"
+
+      - name: Compilar el login (Java a dex)
+        run: |
+          set -euo pipefail
+          mkdir -p work/classes work/dexout
+          javac -encoding UTF-8 --release 8 -Xlint:-options -classpath "$ANDROID_JAR" -d work/classes $(find tv-cobalt/java -name '*.java')
+          (cd work/classes && jar cf ../login.jar .)
+          "$BT/d8" --release --min-api 24 --lib "$ANDROID_JAR" --output work/dexout work/login.jar
+          ls -la work/dexout
+
+      - name: Armar APK
+        run: |
+          set -euo pipefail
+          java -jar work/apktool.jar b -o work/unsigned.apk work/dec
+          n=$(unzip -Z1 work/unsigned.apk | grep -cE '^classes[0-9]*\.dex$')
+          next=$((n + 1))
+          echo "dex en el APK: $n; el del login será classes${next}.dex"
+          mkdir -p work/adddex && cp work/dexout/classes.dex "work/adddex/classes${next}.dex"
+          (cd work/adddex && zip -q ../unsigned.apk "classes${next}.dex")
+          echo "LOGIN_DEX=classes${next}.dex" >> "$GITHUB_ENV"
+          "$BT/zipalign" -p -f 4 work/unsigned.apk work/aligned.apk
+
+      - name: Firmar (misma llave de las otras apps)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/sign
+          .github/scripts/signing.sh work/sign
+          prop() { grep "^$1=" work/sign/keystore.properties | cut -d= -f2-; }
+          export KS_PASS="$(prop storePassword)" KEY_PASS="$(prop keyPassword)"
+          "$BT/apksigner" sign --ks "$(prop storeFile)" --ks-key-alias "$(prop keyAlias)" \
+            --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out YoTuve-Tv.apk work/aligned.apk
+          rm -rf work/sign
+
+      - name: Revisar APK
+        run: |
+          set -euo pipefail
+          "$BT/apksigner" verify --print-certs YoTuve-Tv.apk | grep -E "Verifies|SHA-256 digest" | head -3
+          "$BT/aapt2" dump badging YoTuve-Tv.apk > work/badging.txt
+          grep -E "^package:|^application-label:|launchable-activity|native-code|REQUEST_INSTALL" work/badging.txt || true
+          grep -q "^package: name='com.ottmty.tubetv'" work/badging.txt
+          grep -q "application-label:'Tube OTTMTY'" work/badging.txt
+          grep -q "launchable-activity: name='com.ottmty.tube.panel.LoginActivity'" work/badging.txt
+          ! grep -q "REQUEST_INSTALL_PACKAGES" work/badging.txt
+          grep -q "native-code: 'arm64-v8a' 'armeabi-v7a'\|native-code: 'armeabi-v7a' 'arm64-v8a'" work/badging.txt
+          unzip -Z1 YoTuve-Tv.apk | grep -E "classes[0-9]*\.dex|lib/|app_banner|launcher_icon_ic" | head -30
+          # el dex del login trae las clases nuevas
+          unzip -p YoTuve-Tv.apk "$LOGIN_DEX" | strings | grep -c "com/ottmty/tube/panel/LoginActivity"
+          # nada de RTX en el código ni en las bibliotecas
+          for f in $(unzip -Z1 YoTuve-Tv.apk | grep -E '^classes[0-9]*\.dex$'); do
+            if unzip -p YoTuve-Tv.apk "$f" | strings | grep -qE "com/rtx|com/rgvip|rtxtube|6513006"; then echo "RTX en $f"; exit 1; fi
+          done
+          for f in lib/armeabi-v7a/libcobalt.so lib/arm64-v8a/libcobalt.so; do
+            unzip -p YoTuve-Tv.apk "$f" | strings > work/s.txt
+            ! grep -q "rtxtube" work/s.txt
+            ! grep -q "6513006" work/s.txt
+            grep -q "gilberuko/newtubeMobile@ott-js/y.js" work/s.txt
+            grep -q "http://localhost:8013" work/s.txt
+          done
+          ! unzip -Z1 YoTuve-Tv.apk | grep -E "librtxrust|libnative|intro.mp4"
+          grep -q "panelinit" <("$BT/aapt2" dump xmltree --file AndroidManifest.xml YoTuve-Tv.apk)
+          ls -la YoTuve-Tv.apk
+          sha256sum YoTuve-Tv.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YoTuve-Tv
+          path: YoTuve-Tv.apk
+          retention-days: 14
+
+      - name: Publicar en Lanzamientos (tv-rtx-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release delete tv-rtx-latest --yes --cleanup-tag || true
+          gh release create tv-rtx-latest YoTuve-Tv.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Tube OTTMTY TV (base RTX) de prueba" \
+            --notes "Prueba de la app de TV sobre el YT.apk, sin el login de RTX. Version $VNAME (codigo $VCODE)."
+          sleep 3
+          gh release edit tv-rtx-latest --draft=false --prerelease
