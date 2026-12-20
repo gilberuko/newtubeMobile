@@ -208,38 +208,6 @@ public class LoginActivity extends Activity {
             if (!mWelcomeDone && buttons.getVisibility() != View.VISIBLE) mMain.postDelayed(mAutoOpen, 1500L);
         });
         if (!notice) mMain.postDelayed(mAutoOpen, WELCOME_MS);
-        checkScript(right);
-    }
-
-    /** Revisa que el panel entregue el script de YouTube; si no, lo avisa en pantalla. */
-    private void checkScript(final LinearLayout where) {
-        final Context c = this;
-        new Thread(() -> {
-            int code = -1;
-            String type = "";
-            try {
-                java.net.HttpURLConnection h = (java.net.HttpURLConnection) new java.net.URL(PanelConfig.PANEL_BASE + "/api/yt.php").openConnection();
-                h.setConnectTimeout(6000);
-                h.setReadTimeout(6000);
-                h.setRequestMethod("HEAD");
-                h.setInstanceFollowRedirects(false);
-                code = h.getResponseCode();
-                type = String.valueOf(h.getContentType());
-                h.disconnect();
-            } catch (Exception ignored) {
-            }
-            final boolean ok = code == 200 && type.toLowerCase(Locale.US).contains("javascript");
-            final String msg = code < 0 ? "Sin conexión al panel: YouTube abrirá sin las mejoras."
-                    : "No se encontró el script del panel (" + code + "): YouTube abrirá sin las mejoras.";
-            if (!ok) mMain.post(() -> {
-                if (isFinishing() || mWelcomeDone) return;
-                TextView t = PanelUi.text(c, msg, 12, PanelUi.ERROR, false);
-                t.setGravity(Gravity.CENTER);
-                LinearLayout.LayoutParams p = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                p.topMargin = PanelUi.dp(c, 14);
-                where.addView(t, p);
-            });
-        }).start();
     }
 
     @Override

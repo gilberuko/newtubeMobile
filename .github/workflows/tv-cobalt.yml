@@ -63,7 +63,7 @@ jobs:
           echo "VNAME=32.72.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
 
       - name: Cambiar nombre, paquete, icono, dirección del script
-        run: python3 tv-cobalt/patch_apk.py work/dec tv-cobalt/res "$VCODE" "$VNAME"
+        run: python3 tv-cobalt/patch_apk.py work/dec tv-cobalt/res "$VCODE" "$VNAME" tv-cobalt/assets/ott_yt.js
 
       - name: Compilar el login (Java a dex)
         run: |
@@ -114,8 +114,10 @@ jobs:
           unzip -l YoTuve-Tv.apk | grep -E "classes[0-9]*\.dex|libchrobalt|app_banner|ic_app" | head -20
           # el dex nuevo trae las clases del login
           unzip -p YoTuve-Tv.apk classes4.dex | strings | grep -c "com/ottmty/tube/panel/LoginActivity"
-          # la dirección del script quedó apuntando al panel y no a jsdelivr
-          unzip -p YoTuve-Tv.apk lib/armeabi-v7a/libchrobalt.so | strings | grep -E "ottmty.xyz/ott17/api/yt.php" | head -3
+          # la dirección del script quedó apuntando al servidor local de la app y no a jsdelivr
+          unzip -p YoTuve-Tv.apk lib/armeabi-v7a/libchrobalt.so | strings | grep -E "localhost:8013/yt.js" | head -3
+          unzip -l YoTuve-Tv.apk | grep -E "assets/ott_yt.js"
+          grep -q "panelinit" <("$BT/aapt2" dump xmltree --file AndroidManifest.xml YoTuve-Tv.apk)
           ! (unzip -p YoTuve-Tv.apk lib/armeabi-v7a/libchrobalt.so | strings | grep -q "jsdelivr.net/npm/@foxreis")
           ls -la YoTuve-Tv.apk
           sha256sum YoTuve-Tv.apk

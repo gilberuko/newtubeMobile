@@ -73,6 +73,16 @@ public final class PanelServer {
                 if (h.regionMatches(true, 0, "origin:", 0, 7)) origin = h.substring(7).trim();
             }
             OutputStream out = s.getOutputStream();
+            if ("/yt.js".equals(path) && ("GET".equals(method) || "HEAD".equals(method))) {
+                // Script de YouTube (Tube OTTMTY) que viene dentro de la propia app.
+                byte[] js = script(app);
+                if (js == null) {
+                    send(out, 404, "{\"ok\":false}", origin);
+                } else {
+                    sendScript(out, js, !"HEAD".equals(method));
+                }
+                return;
+            }
             if (!origin.isEmpty() && !origin.equals(ORIGIN)) {
                 send(out, 403, "{\"ok\":false}", "");
                 return;
@@ -94,6 +104,34 @@ public final class PanelServer {
             } catch (IOException ignored) {
             }
         }
+    }
+
+    private static byte[] sScript;
+
+    private static synchronized byte[] script(Context app) {
+        if (sScript != null) return sScript;
+        try (java.io.InputStream in = app.getAssets().open("ott_yt.js")) {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            sScript = bo.toByteArray();
+        } catch (IOException e) {
+            return null;
+        }
+        return sScript;
+    }
+
+    private static void sendScript(OutputStream out, byte[] js, boolean body) throws IOException {
+        String head = "HTTP/1.1 200 OK\r\n"
+                + "Content-Type: application/javascript; charset=UTF-8\r\n"
+                + "Access-Control-Allow-Origin: *\r\n"
+                + "Cache-Control: no-store\r\n"
+                + "Content-Length: " + js.length + "\r\n"
+                + "Connection: close\r\n\r\n";
+        out.write(head.getBytes(StandardCharsets.UTF_8));
+        if (body) out.write(js);
+        out.flush();
     }
 
     private static String accountJson(Context app) {

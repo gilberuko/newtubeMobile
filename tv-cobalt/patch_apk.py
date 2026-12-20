@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adapta el APK de TizenTube Cobalt (ya desarmado con apktool -s) a Tube OTTMTY TV.
 
-Uso: patch_apk.py <carpeta_desarmada> <res_nuevos> <versionCode> <versionName>
+Uso: patch_apk.py <carpeta_desarmada> <res_nuevos> <versionCode> <versionName> <script.js>
 Falla (código 1) si algo no encaja, para no publicar un APK a medias.
 """
 import os
@@ -12,13 +12,24 @@ import sys
 OLD_PKG = "io.gh.reisxd.tizentube.cobalt"
 NEW_PKG = "com.ottmty.tubetv"
 LABEL = "Tube OTTMTY"
-SCRIPT_URL = "https://ottmty.xyz/ott17/api/yt.php"
+SCRIPT_URL = "http://localhost:8013/yt.js"
 LOGIN = "com.ottmty.tube.panel.LoginActivity"
 MAIN = "dev.cobalt.app.MainActivity"
 
 
 def fail(msg):
     sys.exit("ERROR: " + msg)
+
+
+PROVIDER = ('\n        <provider n1:authorities="%s.panelinit" n1:exported="false" '
+            'n1:name="com.ottmty.tube.panel.PanelInitProvider"/>' % NEW_PKG)
+
+
+def copy_script(dec, script):
+    dst = os.path.join(dec, "assets", "ott_yt.js")
+    shutil.copyfile(script, dst)
+    if os.path.getsize(dst) < 100000:
+        fail("el script de YouTube es demasiado chico")
 
 
 def patch_manifest(dec, code, name):
@@ -69,6 +80,9 @@ def patch_manifest(dec, code, name):
              % LOGIN + "".join(filters) + '\n        </activity>')
     i = s.index(tail, s.index(MAIN)) + len(tail)
     s = s[:i] + login + s[i:]
+    if "</application>" not in s:
+        fail("application")
+    s = s.replace("</application>", PROVIDER.lstrip("\n") + "\n    </application>", 1)
     open(p, "w", encoding="utf-8").write(s)
 
 
@@ -145,10 +159,11 @@ def patch_lib(dec):
 
 
 def main():
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6:
         sys.exit(__doc__)
-    dec, new_res, code, name = sys.argv[1:]
+    dec, new_res, code, name, script = sys.argv[1:]
     patch_manifest(dec, code, name)
+    copy_script(dec, script)
     patch_yml(dec, code, name)
     copy_res(dec, new_res)
     patch_lib(dec)
