@@ -24,8 +24,8 @@ env:
   COBALT_URL: https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk
   COBALT_SHA: 72a3527f520db3a1b414916ad96481244e451c41e272ae33344ae5e79abb37dd
   APKTOOL_URL: https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
-  BUILD_TOOLS: "34.0.0"
-  PLATFORM: "android-34"
+  BUILD_TOOLS: "35.0.0"
+  PLATFORM: "android-35"
 
 jobs:
   build:
@@ -69,8 +69,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work/classes work/dexout
-          javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d work/classes $(find tv-cobalt/java -name '*.java')
-          "$BT/d8" --release --min-api 24 --lib "$ANDROID_JAR" --output work/dexout $(find work/classes -name '*.class')
+          javac -encoding UTF-8 --release 8 -Xlint:-options -classpath "$ANDROID_JAR" -d work/classes $(find tv-cobalt/java -name '*.java')
+          (cd work/classes && jar cf ../login.jar .)
+          "$BT/d8" --release --min-api 24 --lib "$ANDROID_JAR" --output work/dexout work/login.jar
           ls -la work/dexout
           cp work/dexout/classes.dex work/dec/classes4.dex
 
