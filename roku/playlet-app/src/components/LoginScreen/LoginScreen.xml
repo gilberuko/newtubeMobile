@@ -11,9 +11,10 @@
         <Poster
             id="logo"
             uri="pkg:/images/login-logo.png"
-            width="130"
-            height="130"
-            translation="[575,28]" />
+            width="360"
+            height="139"
+            loadDisplayMode="scaleToFit"
+            translation="[460,18]" />
         <Label
             id="title"
             text="Iniciar sesión"

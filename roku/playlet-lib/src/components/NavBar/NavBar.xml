@@ -28,21 +28,23 @@
 
             <Poster
                 id="LogoFav"
-                width="42"
-                height="42"
-                translation="[16, 48]"
-                uri="pkg:/images/logo-fav.png" />
+                width="54"
+                height="39"
+                translation="[4, 50]"
+                loadDisplayMode="scaleToFit"
+                uri="pkg:/images/logo-yt-icon.png" />
             <Poster
                 id="Logo"
-                width="106"
-                height="42"
-                translation="[16, 48]"
+                width="170"
+                height="65"
+                translation="[16, 36]"
                 opacity="0"
-                uri="pkg:/images/logo-dark.png">
+                loadDisplayMode="scaleToFit"
+                uri="pkg:/images/logo-ottmty.png">
                 <AppVersionLabel
                     fontUri="font:BoldSystemFontFile"
                     fontSize="16"
-                    translation="[0, 48]" />
+                    translation="[0, 70]" />
             </Poster>
 
             <MarkupList
