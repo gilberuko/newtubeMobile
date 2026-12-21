@@ -1,9 +1,9 @@
 import "pkg:/source/utils/Types.bs"
 
 function Init()
-    m.top.font.size = 18
+    m.top.font.size = 22
     m.top.horizAlign = "right"
-    m.top.translation = [1034, 34]
+    m.top.translation = [1034, 30]
     m.top.width = 200
 
     m.dateTime = CreateObject("roDateTime")
