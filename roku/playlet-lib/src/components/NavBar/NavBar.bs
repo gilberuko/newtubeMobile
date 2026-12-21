@@ -12,6 +12,7 @@ function Init()
     m.fadeAnimation = m.top.findNode("FadeAnimation")
     m.sideBarFadeInterpolator = m.top.findNode("SideBarFadeInterpolator")
     m.logoBarFadeInterpolator = m.top.findNode("LogoFadeInterpolator")
+    m.logoFavFadeInterpolator = m.top.findNode("LogoFavFadeInterpolator")
     m.backgroundFadeInterpolator = m.top.findNode("BackgroundFadeInterpolator")
 end function
 
@@ -82,6 +83,7 @@ function OnFocusedChildChange() as void
     m.fadeAnimation.control = "stop"
     m.sideBarFadeInterpolator.reverse = not isInFocusChain
     m.logoBarFadeInterpolator.reverse = not isInFocusChain
+    m.logoFavFadeInterpolator.reverse = not isInFocusChain
     m.backgroundFadeInterpolator.reverse = not isInFocusChain
     m.fadeAnimation.control = "start"
 end function
